@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verbs 1 Quiz · Learn Thai</title>
+  <style>
+
+    :root {
+      color-scheme: light;
+      --paper: #fbf5e7;
+      --ink: #221914;
+      --muted: #67594d;
+      --line: rgba(54, 37, 25, 0.24);
+      --accent: #8c2f1c;
+      --accent-2: #1f6f63;
+      --accent-3: #d9a441;
+      --panel: rgba(255, 252, 243, 0.9);
+      --panel-solid: #fffaf0;
+      --good: #176b45;
+      --bad: #9b2b25;
+      --shadow: rgba(54, 32, 16, 0.18);
+      --radius: 8px;
+      --heading-font: Georgia, "Times New Roman", serif;
+      --body-font: Arial, "Tahoma", "Noto Sans Thai", sans-serif;
+      --motif-a: rgba(154, 47, 32, 0.12);
+      --motif-b: rgba(36, 112, 96, 0.11);
+      --motif-name: "Chiang Mai";
+    }
+
+    body[data-theme="north"] {
+      --paper: #f5ead8;
+      --ink: #241611;
+      --muted: #745a43;
+      --accent: #9a2f20;
+      --accent-2: #247060;
+      --accent-3: #c99335;
+      --panel: rgba(255, 250, 238, 0.92);
+      --panel-solid: #fff8ea;
+      --motif-a: rgba(154, 47, 32, 0.12);
+      --motif-b: rgba(36, 112, 96, 0.11);
+      --motif-name: "Chiang Mai";
+    }
+
+    body[data-theme="isan"] {
+      --paper: #fff2d9;
+      --ink: #26160d;
+      --muted: #75513b;
+      --accent: #b64225;
+      --accent-2: #2d6d8a;
+      --accent-3: #d69b2a;
+      --panel: rgba(255, 249, 235, 0.93);
+      --panel-solid: #fff8e9;
+      --motif-a: rgba(182, 66, 37, 0.13);
+      --motif-b: rgba(45, 109, 138, 0.12);
+      --motif-name: "Isan";
+    }
+
+    body[data-theme="central"] {
+      --paper: #f3efe3;
+      --ink: #1f1b18;
+      --muted: #5f5750;
+      --accent: #8c2636;
+      --accent-2: #244f82;
+      --accent-3: #b8892c;
+      --panel: rgba(255, 253, 247, 0.93);
+      --panel-solid: #fffdf6;
+      --motif-a: rgba(140, 38, 54, 0.11);
+      --motif-b: rgba(36, 79, 130, 0.1);
+      --motif-name: "Bangkok";
+    }
+
+    body[data-theme="south"] {
+      --paper: #eef3e7;
+      --ink: #171f1d;
+      --muted: #4c665f;
+      --accent: #8f3a1f;
+      --accent-2: #116b71;
+      --accent-3: #d4a529;
+      --panel: rgba(250, 255, 246, 0.93);
+      --panel-solid: #fbfff4;
+      --motif-a: rgba(17, 107, 113, 0.12);
+      --motif-b: rgba(143, 58, 31, 0.1);
+      --motif-name: "Southern Thailand";
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--paper);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 10% 15%, var(--motif-a) 0 9%, transparent 10% 100%),
+        radial-gradient(circle at 88% 18%, var(--motif-b) 0 8%, transparent 9% 100%),
+        linear-gradient(135deg, transparent 0 47%, var(--motif-a) 48% 52%, transparent 53% 100%),
+        var(--paper);
+      background-size: 360px 360px, 420px 420px, 34px 34px, auto;
+    }
+
+    a { color: var(--accent-2); }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 10;
+      padding: 0.6rem 0.9rem;
+      background: var(--panel-solid);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--ink);
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .page {
+      width: min(1160px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 36px;
+    }
+
+    .page-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .home-link {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .thai-date {
+      position: relative;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .thai-date::after {
+      content: attr(data-english-date);
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 8px);
+      right: 0;
+      width: max-content;
+      max-width: min(260px, calc(100vw - 28px));
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-solid);
+      box-shadow: 0 6px 16px var(--shadow);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-3px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      visibility: hidden;
+    }
+
+    .thai-date:hover::after,
+    .thai-date:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .name-entry {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .name-entry input {
+      width: 180px;
+      min-height: 36px;
+      padding: 0.35rem 0.55rem;
+    }
+
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, var(--accent) 0 10px, transparent 10px calc(100% - 10px), var(--accent-2) calc(100% - 10px)),
+        var(--panel);
+      box-shadow: 0 14px 36px var(--shadow);
+    }
+
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      border: 2px double rgba(68, 42, 22, 0.22);
+      border-radius: 4px;
+    }
+
+    .topline {
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      flex: 1 1 430px;
+      min-width: 0;
+    }
+
+    .course {
+      margin: 0 0 0.45rem;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--heading-font);
+      line-height: 1.15;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+    }
+
+    .thai-title {
+      display: block;
+      margin-top: 0.55rem;
+      color: var(--accent-2);
+      font-family: var(--body-font);
+      font-size: clamp(1.15rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+    }
+
+    .theme-art {
+      flex: 0 1 220px;
+      min-width: 190px;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--panel-solid);
+      box-shadow: 0 6px 18px var(--shadow);
+      text-align: center;
+    }
+
+    .theme-media {
+      display: grid;
+      min-height: 112px;
+      place-items: center;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255,255,255,0.72) 0 8%, transparent 9%),
+        radial-gradient(circle at 68% 62%, var(--motif-b) 0 18%, transparent 19%),
+        linear-gradient(135deg, var(--motif-a), transparent 55%),
+        var(--panel-solid);
+    }
+
+    .theme-symbol {
+      color: var(--accent);
+      font-family: var(--heading-font);
+      font-size: 3.8rem;
+      line-height: 1;
+    }
+
+    .theme-caption {
+      display: block;
+      padding: 0.55rem 0.7rem 0.7rem;
+      color: var(--muted);
+      font-family: var(--heading-font);
+      font-size: 0.82rem;
+    }
+
+    .theme-control {
+      position: absolute;
+      right: 28px;
+      bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    select, input {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--panel-solid);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.45rem 0.6rem;
+    }
+
+    .theme-control select {
+      width: auto;
+      min-height: 34px;
+      padding: 0.25rem 0.45rem;
+      font-size: 0.86rem;
+    }
+
+    main {
+      margin-top: 22px;
+    }
+
+    .source-note {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .source-note a { font-weight: 700; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .quiz-section {
+      margin-bottom: 18px;
+      padding: clamp(16px, 3vw, 24px);
+      scroll-margin-top: 1rem;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .quiz-section.full-width .section-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .quiz-head h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
+    .quiz-head h3 { font-size: 1.15rem; }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .note:last-child { margin-bottom: 0; }
+
+    .answer-bank {
+      padding: 16px;
+    }
+
+    .answer-bank h3 {
+      margin-bottom: 0.65rem;
+      font-size: 1.2rem;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 7px;
+    }
+
+    .bank-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 38px;
+      padding: 0.4rem 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.35);
+      font-size: 0.92rem;
+    }
+
+    .bank-item.used {
+      border-color: var(--accent-3);
+      background: rgba(217,164,65,0.16);
+      opacity: 0.72;
+    }
+
+    .letter {
+      display: inline-grid;
+      width: 1.6rem;
+      height: 1.6rem;
+      flex: 0 0 1.6rem;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent-2);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quiz-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 0.58fr);
+      gap: 14px;
+      align-items: center;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-left: 5px solid transparent;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.34);
+    }
+
+    .quiz-card.correct {
+      border-left-color: var(--good);
+      background: rgba(23,107,69,0.1);
+    }
+
+    .quiz-card.incorrect {
+      border-left-color: var(--bad);
+      background: rgba(155,43,37,0.1);
+    }
+
+    .word-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .number {
+      display: inline-grid;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 2rem;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: var(--heading-font);
+      font-weight: 700;
+    }
+
+    .thai-word {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .roman {
+      display: block;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .quiz-card label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .feedback {
+      grid-column: 1 / -1;
+      min-height: 1.2em;
+      margin: -4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .time-grid {
+      display: grid;
+      gap: 9px;
+    }
+
+    .time-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 0.45fr);
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-left: 5px solid transparent;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.34);
+    }
+
+    .time-card.correct {
+      border-left-color: var(--good);
+      background: rgba(23,107,69,0.1);
+    }
+
+    .time-card.incorrect {
+      border-left-color: var(--bad);
+      background: rgba(155,43,37,0.1);
+    }
+
+    .time-prompt {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .time-prompt .thai-word { font-size: 1.1rem; }
+    .time-prompt .roman { margin-left: 2.55rem; }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 42px;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 5px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    button:hover { filter: brightness(1.06); }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent-3);
+      outline-offset: 2px;
+    }
+
+    .results {
+      padding: clamp(16px, 3vw, 24px);
+      scroll-margin-top: 1rem;
+    }
+
+    .results h2 { font-size: 1.7rem; }
+
+    .score {
+      margin: 0.45rem 0 0.2rem;
+      color: var(--accent);
+      font-family: var(--heading-font);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .result-item {
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.35);
+      font-size: 0.9rem;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 820px) {
+      .topline { display: block; }
+      .theme-art {
+        max-width: 260px;
+        margin: 18px 0 0;
+      }
+      .theme-control {
+        position: static;
+        margin-top: 14px;
+        justify-content: flex-start;
+      }
+      .section-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .page { width: min(100% - 18px, 1160px); padding-top: 12px; }
+      .page-topbar { align-items: flex-start; }
+      .topbar-tools { justify-content: flex-start; }
+      .name-entry input { width: 145px; }
+      .quiz-card,
+      .time-card { grid-template-columns: 1fr; gap: 7px; }
+      .quiz-card select,
+      .time-card select { max-width: none; }
+      .time-prompt { align-items: flex-start; flex-direction: column; gap: 0; }
+      .time-prompt .roman { margin-left: 2.55rem; }
+      .result-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; }
+      .page-topbar, .theme-art, .theme-control, .actions, footer { display: none; }
+      .panel, .masthead { box-shadow: none; }
+    }
+  </style>
+</head>
+<body data-theme="north">
+  <a class="skip-link" href="#quiz">Skip to quiz</a>
+  <div class="page">
+    <div class="page-topbar">
+      <a class="home-link" href="../">← Learning Thai home</a>
+      <div class="topbar-tools">
+        <time class="thai-date" id="thaiDate" tabindex="0"></time>
+        <div class="name-entry"><label for="studentName">Name</label><input id="studentName" name="studentName" autocomplete="name" placeholder="Your name"></div>
+      </div>
+    </div>
+    <header class="masthead">
+      <div class="topline">
+        <div class="hero-copy">
+          <p class="course">Thai 101 · Vocabulary 38</p>
+          <h1>Verbs 1 Quiz<span class="thai-title" lang="th">คำกริยา</span></h1>
+        </div>
+        <figure class="theme-art" id="themeArt" aria-live="polite"></figure>
+        <div class="theme-control"><label for="theme">Regional theme</label><select id="theme" name="theme"><option value="north">North · Chiang Mai</option><option value="isan">North East · Isan</option><option value="central">Central · Bangkok</option><option value="south">South</option></select></div>
+      </div>
+    </header>
+    <main id="main">
+      <p class="source-note">Faithfully transcribed from Quiz-Verbs-1.pdf. The source intentionally lists Eat twice; both Eat choices are accepted for the two matching Thai verbs. · <a href="https://drive.google.com/file/d/176MvYkTQpTEQpyMKtRQ_KJl6c8fclvs7/view" target="_blank" rel="noopener noreferrer">View source PDF</a></p>
+      <form id="quizForm" novalidate>
+        <div id="quizSections"></div>
+        <div class="actions"><button class="primary" type="submit">Submit</button><button class="secondary" type="button" id="resetButton">Reset</button><span class="note" id="progressText">0 answered</span></div>
+      </form>
+      <section id="results" class="results panel hidden" aria-labelledby="resultsTitle" aria-live="polite">
+        <h2 id="resultsTitle">Results</h2><p class="score" id="scoreText"></p><p class="note" id="scoreNote"></p><div id="resultGrid" class="result-grid"></div>
+      </section>
+    </main>
+    <footer><p>This quiz works offline after download. Select an answer for each item, submit to see feedback, and use Reset to try again.</p></footer>
+  </div>
+  <script>
+
+    const CONFIG = {"title":"Verbs 1 Quiz","thaiTitle":"คำกริยา","course":"Thai 101 · Vocabulary 38","sourceNote":"Faithfully transcribed from Quiz-Verbs-1.pdf. The source intentionally lists Eat twice; both Eat choices are accepted for the two matching Thai verbs.","driveUrl":"https://drive.google.com/file/d/176MvYkTQpTEQpyMKtRQ_KJl6c8fclvs7/view","type":"matching","sections":[{"id":"verbs","label":"Match the verbs","note":"Choose the matching English meaning for each Thai verb. The two Eat entries are interchangeable and both are accepted.","answers":[{"letter":"A","text":"Lie down"},{"letter":"B","text":"Talk"},{"letter":"C","text":"Stand"},{"letter":"D","text":"Speak"},{"letter":"E","text":"Eat"},{"letter":"F","text":"Read"},{"letter":"G","text":"Write"},{"letter":"H","text":"Play"},{"letter":"I","text":"Sit"},{"letter":"J","text":"Work"},{"letter":"K","text":"Run"},{"letter":"L","text":"Jump"},{"letter":"M","text":"Walk"},{"letter":"N","text":"Cry"},{"letter":"O","text":"Eat"}],"items":[{"number":1,"thai":"นอน","roman":"nɔɔn","correct":["A"]},{"number":2,"thai":"กิน","roman":"gin","correct":["E","O"]},{"number":3,"thai":"คุย","roman":"kuy","correct":["B"]},{"number":4,"thai":"นั่ง","roman":"nâng","correct":["I"]},{"number":5,"thai":"เขียน","roman":"kian","correct":["G"]},{"number":6,"thai":"พูด","roman":"pûud","correct":["D"]},{"number":7,"thai":"เดิน","roman":"dəən","correct":["M"]},{"number":8,"thai":"เล่น","roman":"lên","correct":["H"]},{"number":9,"thai":"อ่าน","roman":"àan","correct":["F"]},{"number":10,"thai":"ร้องไห้","roman":"rɔ́ɔng hâi","correct":["N"]},{"number":11,"thai":"ทาน","roman":"taan","correct":["E","O"]},{"number":12,"thai":"วิ่ง","roman":"wîng","correct":["K"]},{"number":13,"thai":"ทำงาน","roman":"tam ngaan","correct":["J"]},{"number":14,"thai":"ยืน","roman":"yʉʉn","correct":["C"]},{"number":15,"thai":"กระโดด","roman":"grà-dòot","correct":["L"]}]}]};
+    const form = document.getElementById("quizForm");
+    const quizSections = document.getElementById("quizSections");
+    const results = document.getElementById("results");
+    const scoreText = document.getElementById("scoreText");
+    const scoreNote = document.getElementById("scoreNote");
+    const resultGrid = document.getElementById("resultGrid");
+    const progressText = document.getElementById("progressText");
+    const themeSelect = document.getElementById("theme");
+    const themeArt = document.getElementById("themeArt");
+    const thaiDate = document.getElementById("thaiDate");
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderThaiDate() {
+      const today = new Date();
+      const thaiMonths = [
+        "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+      ];
+      const thaiWeekdays = [
+        "วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"
+      ];
+      const englishMonths = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const englishWeekdays = [
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+      ];
+      const thaiNumerals = "๐๑๒๓๔๕๖๗๘๙";
+      const toThaiNumerals = (value) => String(value).replace(/\d/g, (digit) => thaiNumerals[digit]);
+      thaiDate.dateTime = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+      ].join("-");
+      thaiDate.textContent = thaiWeekdays[today.getDay()] + "ที่ " +
+        toThaiNumerals(today.getDate()) + " " + thaiMonths[today.getMonth()] +
+        " พ.ศ. " + toThaiNumerals(today.getFullYear() + 543);
+      const englishDate = englishWeekdays[today.getDay()] + ", " +
+        String(today.getDate()).padStart(2, "0") + " " +
+        englishMonths[today.getMonth()] + ", " + today.getFullYear();
+      thaiDate.dataset.englishDate = englishDate;
+      thaiDate.setAttribute("aria-label", thaiDate.textContent + "; English: " + englishDate);
+    }
+
+    function renderThemeArt(theme) {
+      const themes = {
+        north: ["✦", "Northern Thailand · ภาคเหนือ"],
+        isan: ["✺", "Isan · ภาคอีสาน"],
+        central: ["❖", "Central Thailand · ภาคกลาง"],
+        south: ["✹", "Southern Thailand · ภาคใต้"]
+      };
+      const selected = themes[theme] || themes.north;
+      themeArt.innerHTML =
+        '<div class="theme-media"><span class="theme-symbol" aria-hidden="true">' +
+        selected[0] + '</span></div><figcaption class="theme-caption">' +
+        selected[1] + '</figcaption>';
+    }
+
+    function optionLabel(answer) {
+      return answer.letter + " - " + answer.text;
+    }
+
+    function getQuestions() {
+      if (CONFIG.type === "time") {
+        return CONFIG.items.map(function(item) {
+          return { item: item, section: { id: "time", label: CONFIG.title }, answers: null };
+        });
+      }
+      return CONFIG.sections.reduce(function(all, section) {
+        return all.concat(section.items.map(function(item) {
+          return {
+            item: item,
+            section: section,
+            answers: Object.fromEntries(section.answers.map(function(answer) {
+              return [answer.letter, answer];
+            }))
+          };
+        }));
+      }, []);
+    }
+
+    function questionKey(section, item) {
+      return section.id + "-" + item.number;
+    }
+
+    function renderMatching() {
+      quizSections.innerHTML = CONFIG.sections.map(function(section) {
+        const answers = section.answers.map(function(answer) {
+          return '<div class="bank-item" data-letter="' + escapeHtml(answer.letter) + '">' +
+            '<span class="letter" aria-hidden="true">' + escapeHtml(answer.letter) + '</span>' +
+            '<span>' + escapeHtml(answer.text) + '</span></div>';
+        }).join("");
+        const options = section.answers.map(function(answer) {
+          return '<option value="' + escapeHtml(answer.letter) + '">' +
+            escapeHtml(optionLabel(answer)) + '</option>';
+        }).join("");
+        const cards = section.items.map(function(item) {
+          const key = questionKey(section, item);
+          return '<li class="quiz-card" data-question-key="' + escapeHtml(key) + '">' +
+            '<div class="word-row"><span class="number">' + item.number + '</span><div>' +
+            '<span class="thai-word" lang="th">' + escapeHtml(item.thai) + '</span>' +
+            '<span class="roman">' + escapeHtml(item.roman) + '</span></div></div>' +
+            '<div><label for="answer-' + escapeHtml(key) + '">English meaning</label>' +
+            '<select id="answer-' + escapeHtml(key) + '" name="answer-' + escapeHtml(key) +
+            '" data-question="true" data-key="' + escapeHtml(key) + '" data-section="' +
+            escapeHtml(section.id) + '"><option value="">Select a letter</option>' +
+            options + '</select></div>' +
+            '<p class="feedback" id="feedback-' + escapeHtml(key) + '"></p></li>';
+        }).join("");
+        return '<section class="quiz-section panel" id="section-' + escapeHtml(section.id) +
+          '" aria-labelledby="title-' + escapeHtml(section.id) + '">' +
+          '<div class="quiz-head"><div><h2 id="title-' + escapeHtml(section.id) + '">' +
+          escapeHtml(section.label) + '</h2><p class="note">' +
+          escapeHtml(section.note || "Choose the matching English meaning for each Thai word.") +
+          '</p></div></div><div class="section-grid">' +
+          '<aside class="answer-bank" data-section="' + escapeHtml(section.id) + '" aria-labelledby="bank-' + escapeHtml(section.id) +
+          '"><h3 id="bank-' + escapeHtml(section.id) + '">Answer bank</h3>' +
+          '<div class="bank-grid">' + answers + '</div></aside>' +
+          '<ol class="quiz-list">' + cards + '</ol></div></section>';
+      }).join("");
+    }
+
+    function renderTime() {
+      const cards = CONFIG.items.map(function(item) {
+        const key = questionKey({id: "time"}, item);
+        const options = item.choices.map(function(choice) {
+          return '<option value="' + escapeHtml(choice) + '">' + escapeHtml(choice) + '</option>';
+        }).join("");
+        return '<div class="time-card" data-question-key="' + escapeHtml(key) + '">' +
+          '<div class="time-prompt"><span class="number">' + item.number + '</span><div>' +
+          '<span class="thai-word" lang="th">' + escapeHtml(item.thai) + '</span>' +
+          '<span class="roman">' + escapeHtml(item.roman) + '</span></div></div>' +
+          '<div><label for="answer-' + escapeHtml(key) + '">Clock time</label>' +
+          '<select id="answer-' + escapeHtml(key) + '" name="answer-' + escapeHtml(key) +
+          '" data-question="true" data-key="' + escapeHtml(key) + '"><option value="">Select a time</option>' +
+          options + '</select></div><p class="feedback" id="feedback-' + escapeHtml(key) + '"></p></div>';
+      }).join("");
+      quizSections.innerHTML =
+        '<section class="quiz-section panel full-width" id="section-time" aria-labelledby="title-time">' +
+        '<div class="quiz-head"><div><h2 id="title-time">Choose the clock time</h2><p class="note">' +
+        escapeHtml(CONFIG.instructions) + '</p></div></div><div class="time-grid">' + cards + '</div></section>';
+    }
+
+    function renderQuiz() {
+      if (CONFIG.type === "time") renderTime();
+      else renderMatching();
+    }
+
+    function updateProgress() {
+      const total = getQuestions().length;
+      const answered = Array.from(form.querySelectorAll("select[data-question]")).filter(function(select) {
+        return select.value;
+      }).length;
+      progressText.textContent = answered + " of " + total + " answered";
+    }
+
+    function updateAnswerBankState() {
+      if (CONFIG.type === "time") return;
+      document.querySelectorAll(".answer-bank[data-section]").forEach(function(bank) {
+        const sectionId = bank.dataset.section;
+        const selectedLetters = new Set(
+          Array.from(form.querySelectorAll('select[data-section="' + sectionId + '"]'), function(select) {
+            return select.value;
+          }).filter(Boolean)
+        );
+        bank.querySelectorAll(".bank-item").forEach(function(item) {
+          item.classList.toggle("used", selectedLetters.has(item.dataset.letter));
+        });
+      });
+    }
+
+    function correctText(question) {
+      if (CONFIG.type === "time") return question.item.correct;
+      const answers = question.answers;
+      return question.item.correct.map(function(letter) {
+        return optionLabel(answers[letter]);
+      }).join(" or ");
+    }
+
+    function scoreQuiz(event) {
+      event.preventDefault();
+      const questions = getQuestions();
+      let score = 0;
+      const rows = [];
+      questions.forEach(function(question) {
+        const key = questionKey(question.section, question.item);
+        const select = document.getElementById("answer-" + key);
+        const selected = select.value;
+        const accepted = CONFIG.type === "time"
+          ? selected === question.item.correct
+          : question.item.correct.indexOf(selected) !== -1;
+        if (accepted) score += 1;
+        const card = document.querySelector('[data-question-key="' + key + '"]');
+        const feedback = document.getElementById("feedback-" + key);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(accepted ? "correct" : "incorrect");
+        feedback.textContent = accepted
+          ? "Correct"
+          : "Correct answer: " + correctText(question);
+        let selectedLabel = selected;
+        if (CONFIG.type !== "time") {
+          selectedLabel = selected ? optionLabel(question.answers[selected]) : "No answer";
+        }
+        rows.push('<div class="result-item"><strong>' +
+          escapeHtml(question.section.label) + " · " + question.item.number + '. ' +
+          '<span lang="th">' + escapeHtml(question.item.thai) + '</span></strong><br>' +
+          'Your answer: ' + escapeHtml(selectedLabel || "No answer") + '<br>' +
+          'Correct answer: ' + escapeHtml(correctText(question)) + '</div>');
+      });
+      scoreText.textContent = score + " / " + questions.length;
+      scoreNote.textContent = score === questions.length
+        ? "Excellent work. Every answer is correct."
+        : "Review the corrections below and try the quiz again.";
+      resultGrid.innerHTML = rows.join("");
+      results.classList.remove("hidden");
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetQuiz() {
+      form.reset();
+      document.querySelectorAll(".quiz-card, .time-card").forEach(function(card) {
+        card.classList.remove("correct", "incorrect");
+      });
+      document.querySelectorAll(".feedback").forEach(function(item) {
+        item.textContent = "";
+      });
+      results.classList.add("hidden");
+      resultGrid.innerHTML = "";
+      updateProgress();
+      updateAnswerBankState();
+      const first = form.querySelector("select[data-question]");
+      if (first) first.focus();
+    }
+
+    themeSelect.addEventListener("change", function(event) {
+      document.body.dataset.theme = event.target.value;
+      renderThemeArt(event.target.value);
+    });
+
+    form.addEventListener("submit", scoreQuiz);
+    form.addEventListener("change", function() {
+      updateProgress();
+      updateAnswerBankState();
+    });
+    document.getElementById("resetButton").addEventListener("click", resetQuiz);
+
+    renderQuiz();
+    renderThaiDate();
+    renderThemeArt(document.body.dataset.theme);
+    updateProgress();
+    updateAnswerBankState();
+  </script>
+</body>
+</html>
