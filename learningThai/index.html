@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Thai 101 practice hub for vocabulary matching quizzes.">
+  <title>Learn Thai | Thai 101 Quiz Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf5e7;
+      --ink: #221914;
+      --muted: #67594d;
+      --line: rgba(54, 37, 25, 0.24);
+      --accent: #8c2f1c;
+      --accent-2: #1f6f63;
+      --accent-3: #d9a441;
+      --panel: rgba(255, 252, 243, 0.88);
+      --panel-solid: #fffaf0;
+      --shadow: rgba(54, 32, 16, 0.18);
+      --radius: 8px;
+      --heading-font: Georgia, "Times New Roman", serif;
+      --body-font: Arial, "Tahoma", "Noto Sans Thai", sans-serif;
+    }
+
+    body[data-theme="north"] {
+      --paper: #f5ead8;
+      --ink: #241611;
+      --muted: #745a43;
+      --accent: #9a2f20;
+      --accent-2: #247060;
+      --accent-3: #c99335;
+      --panel: rgba(255, 250, 238, 0.9);
+      --panel-solid: #fff8ea;
+      --motif-a: rgba(154, 47, 32, 0.12);
+      --motif-b: rgba(36, 112, 96, 0.11);
+      --motif-name: "Chiang Mai";
+    }
+
+    body[data-theme="isan"] {
+      --paper: #fff2d9;
+      --ink: #26160d;
+      --muted: #75513b;
+      --accent: #b64225;
+      --accent-2: #2d6d8a;
+      --accent-3: #d69b2a;
+      --panel: rgba(255, 249, 235, 0.91);
+      --panel-solid: #fff8e9;
+      --motif-a: rgba(182, 66, 37, 0.13);
+      --motif-b: rgba(45, 109, 138, 0.12);
+      --motif-name: "Isan";
+    }
+
+    body[data-theme="central"] {
+      --paper: #f3efe3;
+      --ink: #1f1b18;
+      --muted: #5f5750;
+      --accent: #8c2636;
+      --accent-2: #244f82;
+      --accent-3: #b8892c;
+      --panel: rgba(255, 253, 247, 0.91);
+      --panel-solid: #fffdf6;
+      --motif-a: rgba(140, 38, 54, 0.11);
+      --motif-b: rgba(36, 79, 130, 0.1);
+      --motif-name: "Bangkok";
+    }
+
+    body[data-theme="south"] {
+      --paper: #eef3e7;
+      --ink: #171f1d;
+      --muted: #4c665f;
+      --accent: #8f3a1f;
+      --accent-2: #116b71;
+      --accent-3: #d4a529;
+      --panel: rgba(250, 255, 246, 0.91);
+      --panel-solid: #fbfff4;
+      --motif-a: rgba(17, 107, 113, 0.12);
+      --motif-b: rgba(143, 58, 31, 0.1);
+      --motif-name: "Southern Thailand";
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--paper);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 10% 15%, var(--motif-a) 0 9%, transparent 10% 100%),
+        radial-gradient(circle at 88% 18%, var(--motif-b) 0 8%, transparent 9% 100%),
+        linear-gradient(135deg, transparent 0 47%, var(--motif-a) 48% 52%, transparent 53% 100%),
+        var(--paper);
+      background-size: 360px 360px, 420px 420px, 34px 34px, auto;
+    }
+
+    a {
+      color: var(--accent-2);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 10;
+      padding: 0.6rem 0.9rem;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      color: var(--ink);
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 36px;
+    }
+
+    .page-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .site-mark {
+      color: var(--muted);
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .thai-date {
+      position: relative;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .thai-date::after {
+      content: attr(data-english-date);
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 8px);
+      right: 0;
+      width: max-content;
+      max-width: min(240px, calc(100vw - 28px));
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-solid);
+      box-shadow: 0 6px 16px var(--shadow);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-3px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      visibility: hidden;
+    }
+
+    .thai-date:hover::after,
+    .thai-date:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, var(--accent) 0 10px, transparent 10px calc(100% - 10px), var(--accent-2) calc(100% - 10px)),
+        var(--panel);
+      box-shadow: 0 14px 36px var(--shadow);
+    }
+
+    .masthead::before,
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      border: 2px double rgba(68, 42, 22, 0.22);
+      border-radius: 4px;
+    }
+
+    .masthead::after {
+      content: var(--motif-name);
+      inset: auto 28px 20px auto;
+      width: auto;
+      border: 0;
+      color: var(--muted);
+      font-family: var(--heading-font);
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topline {
+      display: flex;
+      gap: 28px;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      flex: 1 1 560px;
+      min-width: 0;
+    }
+
+    .course {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0.25rem 0 0;
+      font-family: var(--heading-font);
+      font-size: clamp(2.7rem, 7vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .thai-title {
+      display: block;
+      margin-top: 0.28rem;
+      color: var(--accent);
+      font-family: var(--body-font);
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 700;
+    }
+
+    .hero-note {
+      max-width: 690px;
+      margin: 1.2rem 0 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .theme-control {
+      flex: 0 1 250px;
+      min-width: min(240px, 100%);
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    select,
+    button {
+      font: inherit;
+    }
+
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 2.2rem 0.55rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      color: var(--ink);
+    }
+
+    select:focus,
+    a:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent-3) 72%, white);
+      outline-offset: 2px;
+    }
+
+    .theme-caption {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 10px 28px var(--shadow);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+      gap: 18px;
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .intro h2,
+    .quiz-library h2,
+    .how-to h2 {
+      margin: 0 0 8px;
+      font-family: var(--heading-font);
+      font-size: 1.7rem;
+      line-height: 1.15;
+    }
+
+    .intro p {
+      margin: 0;
+    }
+
+    .intro-aside {
+      display: grid;
+      align-content: center;
+      padding: 14px;
+      border-left: 4px solid var(--accent-3);
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .intro-aside strong {
+      display: block;
+      color: var(--accent);
+      font-family: var(--heading-font);
+      font-size: 1.25rem;
+    }
+
+    .intro-aside span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .quiz-library {
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: right;
+    }
+
+    .quiz-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--accent-2);
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px var(--shadow);
+    }
+
+    .quiz-number {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .quiz-card h3 {
+      margin: 0.35rem 0 0;
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    .quiz-card .thai-label {
+      margin: 0.28rem 0 0;
+      color: var(--accent);
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .quiz-card p {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      margin-top: 14px;
+      padding: 0.65rem 1rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      filter: brightness(0.97);
+    }
+
+    .how-to {
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .how-to-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    .step strong {
+      display: block;
+      color: var(--accent);
+      font-family: var(--heading-font);
+      font-size: 1.25rem;
+    }
+
+    .step span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 4px 2px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .topline,
+      .intro,
+      .section-heading {
+        display: block;
+      }
+
+      .theme-control {
+        max-width: 340px;
+        margin-top: 18px;
+      }
+
+      .section-heading p {
+        margin-top: 6px;
+        text-align: left;
+      }
+
+      .how-to-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding-top: 14px;
+      }
+
+      .page-topbar {
+        align-items: flex-start;
+      }
+
+      .masthead {
+        padding: 24px 20px 30px;
+      }
+
+      .masthead::before {
+        inset: 10px;
+      }
+
+      .masthead::after {
+        right: 20px;
+        bottom: 14px;
+      }
+
+      .quiz-list {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-card {
+        min-height: 0;
+      }
+
+      .intro-aside {
+        margin-top: 14px;
+        border-left: 0;
+        border-top: 4px solid var(--accent-3);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .theme-control,
+      .button {
+        display: none;
+      }
+
+      .masthead,
+      .panel {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body data-theme="north">
+  <a class="skip-link" href="#main">Skip to quiz library</a>
+
+  <div class="page">
+    <div class="page-topbar">
+      <div class="site-mark">เรียนภาษาไทย · Learn Thai</div>
+      <time class="thai-date" id="thaiDate" tabindex="0"></time>
+    </div>
+
+    <header class="masthead">
+      <div class="topline">
+        <div class="hero-copy">
+          <p class="course">Thai 101 · Practice Library</p>
+          <h1>Learn Thai<span class="thai-title">เรียนภาษาไทย</span></h1>
+          <p class="hero-note">
+            A small, focused collection of matching quizzes for building everyday Thai vocabulary,
+            one word at a time.
+          </p>
+        </div>
+
+        <div class="theme-control">
+          <label for="theme">Regional theme</label>
+          <select id="theme" name="theme">
+            <option value="north">North · เหนือ</option>
+            <option value="isan">Isan · อีสาน</option>
+            <option value="central">Central · กลาง</option>
+            <option value="south">South · ใต้</option>
+          </select>
+          <p class="theme-caption">Current palette: <span id="themeName">North</span></p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="panel intro" aria-labelledby="welcome-heading">
+        <div>
+          <h2 id="welcome-heading">Choose a quiz and begin</h2>
+          <p>
+            Each activity presents Thai words alongside their romanization. Match the meaning,
+            check your result, and return whenever you want a short review session.
+          </p>
+        </div>
+        <div class="intro-aside">
+          <strong>2 quizzes</strong>
+          <span>Vocabulary matching practice · แบบฝึกหัดจับคู่คำศัพท์</span>
+        </div>
+      </section>
+
+      <section class="panel quiz-library" aria-labelledby="library-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="library-heading">Quiz library</h2>
+            <p>Open a quiz below. The links are relative so this folder can travel with the rest of the site.</p>
+          </div>
+          <p aria-live="polite">Theme: <strong id="themeNameSummary">North</strong></p>
+        </div>
+
+        <ul class="quiz-list">
+          <li>
+            <article class="quiz-card">
+              <span class="quiz-number">Quiz 01 · Nouns</span>
+              <h3>Thai Food Nouns</h3>
+              <p class="thai-label">คำนามอาหารไทย</p>
+              <p>Match common food-related Thai nouns with their English meanings and review the vocabulary in context.</p>
+              <div class="card-meta">
+                <span class="tag">Matching</span>
+                <span class="tag">Food vocabulary</span>
+              </div>
+              <a class="button" href="quizzes/thai_food_nouns_matching_quiz.html">
+                Open food nouns quiz <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article class="quiz-card">
+              <span class="quiz-number">Quiz 02 · Verbs</span>
+              <h3>Thai Verbs</h3>
+              <p class="thai-label">คำกริยาภาษาไทย</p>
+              <p>Practice matching useful Thai verbs with their English meanings to strengthen everyday sentence building.</p>
+              <div class="card-meta">
+                <span class="tag">Matching</span>
+                <span class="tag">Verb vocabulary</span>
+              </div>
+              <a class="button" href="quizzes/thai_verbs_matching_quiz.html">
+                Open verbs quiz <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel how-to" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">A simple practice loop</h2>
+        <div class="how-to-grid">
+          <div class="step">
+            <strong>01 · Pick</strong>
+            <span>Choose a topic that fits the vocabulary you want to review.</span>
+          </div>
+          <div class="step">
+            <strong>02 · Match</strong>
+            <span>Use each quiz’s answer bank to connect Thai words and meanings.</span>
+          </div>
+          <div class="step">
+            <strong>03 · Repeat</strong>
+            <span>Try again after a break and watch familiar words become automatic.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Thai 101 practice library · เปิดแบบฝึกหัดเพื่อเริ่มต้น</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const themeLabels = {
+        north: "North",
+        isan: "Isan",
+        central: "Central",
+        south: "South"
+      };
+      const themeSelect = document.getElementById("theme");
+      const themeName = document.getElementById("themeName");
+      const themeNameSummary = document.getElementById("themeNameSummary");
+      const thaiDate = document.getElementById("thaiDate");
+
+      function setTheme(theme) {
+        const selectedTheme = themeLabels[theme] ? theme : "north";
+        document.body.dataset.theme = selectedTheme;
+        themeSelect.value = selectedTheme;
+        themeName.textContent = themeLabels[selectedTheme];
+        themeNameSummary.textContent = themeLabels[selectedTheme];
+      }
+
+      function localDateValue(date) {
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return date.getFullYear() + "-" + month + "-" + day;
+      }
+
+      function setThaiBuddhistDate() {
+        const today = new Date();
+        const thaiFormatter = new Intl.DateTimeFormat("th-TH-u-ca-buddhist", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        const englishFormatter = new Intl.DateTimeFormat("en-US", {
+          dateStyle: "long"
+        });
+        thaiDate.textContent = thaiFormatter.format(today);
+        thaiDate.dataset.englishDate = englishFormatter.format(today);
+        thaiDate.dateTime = localDateValue(today);
+        thaiDate.setAttribute("aria-label", "Today: " + thaiDate.textContent);
+      }
+
+      themeSelect.addEventListener("change", (event) => {
+        setTheme(event.target.value);
+      });
+
+      setTheme(document.body.dataset.theme);
+      setThaiBuddhistDate();
+    })();
+  </script>
+</body>
+</html>

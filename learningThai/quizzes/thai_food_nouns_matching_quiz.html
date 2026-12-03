@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thai 101 Food Nouns Matching Quiz</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf5e7;
+      --ink: #221914;
+      --muted: #67594d;
+      --line: rgba(54, 37, 25, 0.24);
+      --accent: #8c2f1c;
+      --accent-2: #1f6f63;
+      --accent-3: #d9a441;
+      --panel: rgba(255, 252, 243, 0.88);
+      --panel-solid: #fffaf0;
+      --good: #176b45;
+      --bad: #9b2b25;
+      --shadow: rgba(54, 32, 16, 0.18);
+      --radius: 8px;
+      --heading-font: Georgia, "Times New Roman", serif;
+      --body-font: Arial, "Tahoma", "Noto Sans Thai", sans-serif;
+    }
+
+    body[data-theme="north"] {
+      --paper: #f5ead8;
+      --ink: #241611;
+      --muted: #745a43;
+      --accent: #9a2f20;
+      --accent-2: #247060;
+      --accent-3: #c99335;
+      --panel: rgba(255, 250, 238, 0.9);
+      --panel-solid: #fff8ea;
+      --motif-a: rgba(154, 47, 32, 0.12);
+      --motif-b: rgba(36, 112, 96, 0.11);
+      --motif-name: "Chiang Mai";
+    }
+
+    body[data-theme="isan"] {
+      --paper: #fff2d9;
+      --ink: #26160d;
+      --muted: #75513b;
+      --accent: #b64225;
+      --accent-2: #2d6d8a;
+      --accent-3: #d69b2a;
+      --panel: rgba(255, 249, 235, 0.91);
+      --panel-solid: #fff8e9;
+      --motif-a: rgba(182, 66, 37, 0.13);
+      --motif-b: rgba(45, 109, 138, 0.12);
+      --motif-name: "Isan";
+    }
+
+    body[data-theme="central"] {
+      --paper: #f3efe3;
+      --ink: #1f1b18;
+      --muted: #5f5750;
+      --accent: #8c2636;
+      --accent-2: #244f82;
+      --accent-3: #b8892c;
+      --panel: rgba(255, 253, 247, 0.91);
+      --panel-solid: #fffdf6;
+      --motif-a: rgba(140, 38, 54, 0.11);
+      --motif-b: rgba(36, 79, 130, 0.1);
+      --motif-name: "Bangkok";
+    }
+
+    body[data-theme="south"] {
+      --paper: #eef3e7;
+      --ink: #171f1d;
+      --muted: #4c665f;
+      --accent: #8f3a1f;
+      --accent-2: #116b71;
+      --accent-3: #d4a529;
+      --panel: rgba(250, 255, 246, 0.91);
+      --panel-solid: #fbfff4;
+      --motif-a: rgba(17, 107, 113, 0.12);
+      --motif-b: rgba(143, 58, 31, 0.1);
+      --motif-name: "Southern Thailand";
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--paper);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 10% 15%, var(--motif-a) 0 9%, transparent 10% 100%),
+        radial-gradient(circle at 88% 18%, var(--motif-b) 0 8%, transparent 9% 100%),
+        linear-gradient(135deg, transparent 0 47%, var(--motif-a) 48% 52%, transparent 53% 100%),
+        var(--paper);
+      background-size: 360px 360px, 420px 420px, 34px 34px, auto;
+    }
+
+    a {
+      color: var(--accent-2);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 10;
+      padding: 0.6rem 0.9rem;
+      background: var(--panel-solid);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      color: var(--ink);
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 36px;
+    }
+
+    .page-topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .thai-date {
+      position: relative;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .thai-date::after {
+      content: attr(data-english-date);
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 8px);
+      right: 0;
+      width: max-content;
+      max-width: min(240px, calc(100vw - 28px));
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-solid);
+      box-shadow: 0 6px 16px var(--shadow);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-3px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      visibility: hidden;
+    }
+
+    .thai-date:hover::after,
+    .thai-date:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .name-entry {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .name-entry label {
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .name-entry input {
+      width: 180px;
+      min-height: 36px;
+      padding-block: 0.35rem;
+    }
+
+    .masthead {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, var(--accent) 0 10px, transparent 10px calc(100% - 10px), var(--accent-2) calc(100% - 10px)),
+        var(--panel);
+      box-shadow: 0 14px 36px var(--shadow);
+    }
+
+    .masthead::before,
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      border: 2px double rgba(68, 42, 22, 0.22);
+      border-radius: 4px;
+    }
+
+    .masthead::after {
+      content: var(--motif-name);
+      inset: auto 28px 20px auto;
+      width: auto;
+      border: 0;
+      color: var(--muted);
+      font-family: var(--heading-font);
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topline {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+
+    .theme-art {
+      position: relative;
+      flex: 0 1 310px;
+      align-self: start;
+      min-width: 230px;
+      max-width: 330px;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--panel-solid);
+      box-shadow: 0 6px 18px var(--shadow);
+    }
+
+    .theme-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12)),
+        color-mix(in srgb, var(--panel-solid) 82%, var(--accent-3));
+    }
+
+    .theme-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-credit {
+      display: grid;
+      gap: 3px;
+      min-height: 56px;
+      padding: 7px 9px 8px;
+      border-top: 1px solid var(--line);
+      background: var(--panel-solid);
+      color: var(--muted);
+      font-size: 0.68rem;
+      line-height: 1.3;
+    }
+
+    .photo-credit a {
+      color: var(--accent-2);
+      overflow-wrap: anywhere;
+    }
+
+    .photo-description {
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .photo-attribution {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 5px;
+      align-items: baseline;
+    }
+
+    .photo-position {
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .art-nav {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      width: 36px;
+      min-height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 4px;
+      background: rgba(20, 17, 14, 0.72);
+      color: white;
+      font-size: 1.55rem;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    .art-nav:hover {
+      background: rgba(20, 17, 14, 0.9);
+    }
+
+    .art-nav-prev {
+      left: 8px;
+    }
+
+    .art-nav-next {
+      right: 8px;
+    }
+
+    .art-status {
+      display: grid;
+      height: 100%;
+      padding: 18px;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .course {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0.25rem 0 0;
+      font-family: var(--heading-font);
+      font-size: 3.6rem;
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .thai-title {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--accent);
+      font-family: var(--body-font);
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .theme-control {
+      min-width: min(240px, 100%);
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    select,
+    input,
+    button {
+      font: inherit;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+      color: var(--ink);
+    }
+
+    select {
+      padding: 0.55rem 2.2rem 0.55rem 0.7rem;
+    }
+
+    input {
+      padding: 0.55rem 0.7rem;
+    }
+
+    select:focus,
+    input:focus,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent-3) 72%, white);
+      outline-offset: 2px;
+    }
+
+    .intro {
+      margin-top: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 10px 28px var(--shadow);
+    }
+
+    .answer-bank,
+    .results {
+      padding: 18px;
+    }
+
+    .note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .answer-bank h2,
+    .quiz h2,
+    .results h2 {
+      margin: 0 0 10px;
+      font-family: var(--heading-font);
+      font-size: 1.7rem;
+      line-height: 1.15;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bank-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.42);
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .bank-item.used {
+      background: rgba(128, 128, 128, 0.12);
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+    .bank-item.used .letter {
+      background: var(--muted);
+    }
+
+    .letter {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .quiz {
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .quiz-head {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .quiz-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quiz-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      min-height: 168px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--accent-2);
+      border-radius: var(--radius);
+      background: var(--panel-solid);
+    }
+
+    .quiz-card.correct {
+      border-left-color: var(--good);
+      background: color-mix(in srgb, var(--panel-solid) 86%, #d9f2df);
+    }
+
+    .quiz-card.incorrect {
+      border-left-color: var(--bad);
+      background: color-mix(in srgb, var(--panel-solid) 88%, #f9d7d2);
+    }
+
+    .word-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .thai-word {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .roman {
+      display: block;
+      margin-top: 0.1rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .feedback {
+      min-height: 2.8rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .feedback:empty {
+      min-height: 0;
+    }
+
+    .correct .feedback {
+      color: var(--good);
+      font-weight: 700;
+    }
+
+    .incorrect .feedback {
+      color: var(--bad);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    button,
+    .email-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .secondary,
+    .email-button {
+      border-color: var(--line);
+      background: var(--panel-solid);
+      color: var(--ink);
+    }
+
+    .primary:hover,
+    .email-button:hover,
+    .secondary:hover {
+      filter: brightness(0.97);
+    }
+
+    .results {
+      margin-top: 18px;
+    }
+
+    .score {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .result-item {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .email-action {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .email-action .email-button {
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .screen-reader-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .topline {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(230px, 290px);
+      }
+
+      .theme-art {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        width: 100%;
+      }
+
+      .theme-control {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(100%, 300px);
+      }
+
+      .bank-grid,
+      .quiz-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: min(100% - 18px, 1120px);
+        padding-top: 9px;
+      }
+
+      .page-topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: end;
+        gap: 6px;
+      }
+
+      .name-entry {
+        width: 100%;
+      }
+
+      .name-entry input {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        min-height: 44px;
+      }
+
+      .topline {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero-copy {
+        flex: 0 1 auto;
+      }
+
+      .quiz-head {
+        display: block;
+      }
+
+      .theme-art {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin-top: 14px;
+      }
+
+      .theme-media {
+        aspect-ratio: 16 / 9;
+      }
+
+      .theme-control {
+        order: 2;
+        width: 100%;
+        margin-top: 14px;
+      }
+
+      .quiz-list,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .masthead,
+      .quiz,
+      .answer-bank,
+      .results {
+        padding: 14px;
+      }
+
+      .masthead::before {
+        inset: 8px;
+      }
+
+      .masthead::after {
+        display: none;
+      }
+
+      h1 {
+        font-size: 2.25rem;
+      }
+
+      .thai-title {
+        font-size: 1.5rem;
+      }
+
+      .answer-bank h2,
+      .quiz h2,
+      .results h2 {
+        font-size: 1.4rem;
+      }
+
+      .quiz-head .note:last-child {
+        margin-top: 8px;
+      }
+
+      .quiz-card {
+        min-height: 0;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .actions > * {
+        width: 100%;
+      }
+
+      .score {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .page {
+        width: min(100% - 12px, 1120px);
+      }
+
+      .bank-grid {
+        gap: 6px;
+      }
+
+      .bank-item {
+        gap: 6px;
+        padding: 6px;
+        font-size: 0.9rem;
+      }
+
+      .letter {
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .theme-control,
+      .actions,
+      .email-action,
+      footer {
+        display: none;
+      }
+
+      .page {
+        width: 100%;
+      }
+
+      .panel,
+      .masthead {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body data-theme="north">
+  <a class="skip-link" href="#quiz">Skip to quiz</a>
+  <div class="page">
+    <div class="page-topbar">
+      <time class="thai-date" id="thaiDate" tabindex="0"></time>
+      <div class="name-entry">
+        <label for="studentName">Name</label>
+        <input id="studentName" name="studentName" autocomplete="name" placeholder="Your name">
+      </div>
+    </div>
+    <header class="masthead">
+      <div class="topline">
+        <div class="hero-copy">
+          <p class="course">Thai 101 · Food Vocabulary</p>
+          <h1>
+            Food Nouns Matching Quiz
+            <span class="thai-title" lang="th">คำศัพท์อาหาร</span>
+          </h1>
+        </div>
+        <figure class="theme-art" id="themeArt" aria-live="polite"></figure>
+        <div class="theme-control">
+          <label for="theme">Regional theme</label>
+          <select id="theme" name="theme">
+            <option value="north">North · Chiang Mai</option>
+            <option value="isan">North East · Isan</option>
+            <option value="central">Central · Bangkok</option>
+            <option value="south">South</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="intro" aria-label="Answer bank">
+        <aside class="answer-bank panel" aria-labelledby="answerBankTitle">
+          <h2 id="answerBankTitle">Answer Bank</h2>
+          <p class="note">Choose the matching English meaning for each Thai food noun using the letters in the dropdown menus.</p>
+          <div id="answerBank" class="bank-grid"></div>
+        </aside>
+      </section>
+
+      <section id="quiz" class="quiz panel" aria-labelledby="quizTitle">
+        <div class="quiz-head">
+          <div>
+            <h2 id="quizTitle">Match the Food Nouns</h2>
+            <p class="note">Each answer is used once. A common classifier follows each Thai noun.</p>
+          </div>
+          <p class="note" id="progressText">0 of 15 answered</p>
+        </div>
+
+        <form id="quizForm" novalidate>
+          <ol id="quizList" class="quiz-list"></ol>
+          <div class="actions">
+            <button class="primary" type="submit">Submit</button>
+            <button class="secondary" type="button" id="resetButton">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="results panel hidden" aria-labelledby="resultsTitle" aria-live="polite">
+        <h2 id="resultsTitle">Results</h2>
+        <p class="score" id="scoreText"></p>
+        <p class="note" id="scoreNote"></p>
+        <div id="resultGrid" class="result-grid"></div>
+        <div class="email-action hidden" id="emailAction">
+          <a class="email-button" id="emailLink" href="#">Open email draft</a>
+          <span class="note" id="emailNote"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>The quiz works offline after download; regional photos require internet access. Email drafting depends on the student’s device having an email app configured.</p>
+    </footer>
+  </div>
+
+  <script>
+    const answers = [
+      { letter: "A", english: "Milk" },
+      { letter: "B", english: "Fish" },
+      { letter: "C", english: "Rice" },
+      { letter: "D", english: "Coffee" },
+      { letter: "E", english: "Vegetables" },
+      { letter: "F", english: "Bread" },
+      { letter: "G", english: "Pork" },
+      { letter: "H", english: "Water" },
+      { letter: "I", english: "Sugar" },
+      { letter: "J", english: "Fruit" },
+      { letter: "K", english: "Tea" },
+      { letter: "L", english: "Egg" },
+      { letter: "M", english: "Salt" },
+      { letter: "N", english: "Chicken" },
+      { letter: "O", english: "Noodles" }
+    ];
+
+    const nouns = [
+      { number: 1, thai: "ข้าว", roman: "khâao", classifier: "จาน", classifierRoman: "jaan", correct: "C" },
+      { number: 2, thai: "น้ำ", roman: "náam", classifier: "แก้ว", classifierRoman: "gâeo", correct: "H" },
+      { number: 3, thai: "ไข่", roman: "khài", classifier: "ลูก / ใบ", classifierRoman: "lûuk / bai", correct: "L" },
+      { number: 4, thai: "ไก่", roman: "gài", classifier: "ตัว", classifierRoman: "dtua", correct: "N" },
+      { number: 5, thai: "หมู", roman: "mǔu", classifier: "ตัว", classifierRoman: "dtua", correct: "G" },
+      { number: 6, thai: "ปลา", roman: "bplaa", classifier: "ตัว", classifierRoman: "dtua", correct: "B" },
+      { number: 7, thai: "ผัก", roman: "phàk", classifier: "กำ", classifierRoman: "gam", correct: "E" },
+      { number: 8, thai: "ผลไม้", roman: "phǒn-lá-máai", classifier: "ลูก / ใบ", classifierRoman: "lûuk / bai", correct: "J" },
+      { number: 9, thai: "ก๋วยเตี๋ยว", roman: "gǔai-dtǐao", classifier: "ชาม", classifierRoman: "chaam", correct: "O" },
+      { number: 10, thai: "ขนมปัง", roman: "khà-nǒm-bpang", classifier: "แผ่น", classifierRoman: "phàen", correct: "F" },
+      { number: 11, thai: "นม", roman: "nom", classifier: "กล่อง", classifierRoman: "glɔ̀ɔng", correct: "A" },
+      { number: 12, thai: "กาแฟ", roman: "gaa-fae", classifier: "ถ้วย", classifierRoman: "thûai", correct: "D" },
+      { number: 13, thai: "ชา", roman: "chaa", classifier: "ถ้วย", classifierRoman: "thûai", correct: "K" },
+      { number: 14, thai: "น้ำตาล", roman: "náam-dtaan", classifier: "ช้อน", classifierRoman: "chɔ́ɔn", correct: "I" },
+      { number: 15, thai: "เกลือ", roman: "gluea", classifier: "ช้อน", classifierRoman: "chɔ́ɔn", correct: "M" }
+    ];
+
+    const regionPhotoCategories = Object.freeze({
+      north: "Northern Thailand",
+      isan: "Isan",
+      central: "Central Thailand",
+      south: "Southern Thailand"
+    });
+
+    const regionPhotoLabels = Object.freeze({
+      north: "Northern Thailand",
+      isan: "Isan, northeastern Thailand",
+      central: "Central Thailand",
+      south: "Southern Thailand"
+    });
+
+    const isanPhotos = Object.freeze([
+      {
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Phanom_Rung_Buriram_Thailand_05.jpg/1280px-Phanom_Rung_Buriram_Thailand_05.jpg",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:Phanom_Rung_Buriram_Thailand_05.jpg",
+        alt: "Phanom Rung historical temple complex in Buriram Province",
+        caption: "Phanom Rung historical temple complex in Buriram Province.",
+        artist: "Philip Nalangan",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        src: "https://upload.wikimedia.org/wikipedia/commons/1/16/Red_Lotus_Sea_at_Nong_Han_Kumphawapi%2C_Udon_Thani%2C_Thailand.jpg",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:Red_Lotus_Sea_at_Nong_Han_Kumphawapi,_Udon_Thani,_Thailand.jpg",
+        alt: "Red Lotus Sea at Nong Han Kumphawapi in Udon Thani Province",
+        caption: "Red Lotus Sea at Nong Han Kumphawapi, Udon Thani Province.",
+        artist: "Wikimedia Commons contributor",
+        license: "CC BY 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Pha_Taem_National_Park_Thailand.jpg/1280px-Pha_Taem_National_Park_Thailand.jpg",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:Pha_Taem_National_Park_Thailand.jpg",
+        alt: "View from Pha Taem National Park across the Mekong River toward Laos",
+        caption: "Pha Taem National Park, Ubon Ratchathani, overlooking the Mekong River and Laos.",
+        artist: "Martin Künzel",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C.jpg/1280px-%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C.jpg",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C.jpg",
+        alt: "Sunset over the mountain landscape of Phu Kradueng National Park",
+        caption: "Sunset over Phu Kradueng National Park in Loei Province.",
+        artist: "Neoninkann",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Wat_Phra_That_Phanom%2C_That_Phanom%2C_Nakhon_Phanom%2C_Thailand.jpg/1280px-Wat_Phra_That_Phanom%2C_That_Phanom%2C_Nakhon_Phanom%2C_Thailand.jpg",
+        pageUrl: "https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Phanom,_That_Phanom,_Nakhon_Phanom,_Thailand.jpg",
+        alt: "Wat Phra That Phanom in Nakhon Phanom Province",
+        caption: "Wat Phra That Phanom, a major Buddhist temple in Nakhon Phanom Province.",
+        artist: "Paul Cornelis",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]);
+
+    const regionPhotoCache = {};
+    const regionPhotoRequests = {};
+    let themeArtRequestId = 0;
+    let isanPhotoIndex = 0;
+
+    const answerByLetter = Object.fromEntries(answers.map((answer) => [answer.letter, answer]));
+    const form = document.getElementById("quizForm");
+    const quizList = document.getElementById("quizList");
+    const answerBank = document.getElementById("answerBank");
+    const themeArt = document.getElementById("themeArt");
+    const progressText = document.getElementById("progressText");
+    const results = document.getElementById("results");
+    const scoreText = document.getElementById("scoreText");
+    const scoreNote = document.getElementById("scoreNote");
+    const resultGrid = document.getElementById("resultGrid");
+    const emailAction = document.getElementById("emailAction");
+    const emailLink = document.getElementById("emailLink");
+    const emailNote = document.getElementById("emailNote");
+    const studentName = document.getElementById("studentName");
+    const thaiDate = document.getElementById("thaiDate");
+
+    function renderThaiDate() {
+      const today = new Date();
+      const thaiMonths = [
+        "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+      ];
+      const thaiWeekdays = [
+        "วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"
+      ];
+      const englishMonths = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      const englishWeekdays = [
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+      ];
+      const thaiNumerals = "๐๑๒๓๔๕๖๗๘๙";
+      const toThaiNumerals = (value) => String(value).replace(/\d/g, (digit) => thaiNumerals[digit]);
+
+      thaiDate.dateTime = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+      ].join("-");
+      thaiDate.textContent = `${thaiWeekdays[today.getDay()]}ที่ ${toThaiNumerals(today.getDate())} ${thaiMonths[today.getMonth()]} พ.ศ. ${toThaiNumerals(today.getFullYear() + 543)}`;
+      const englishDate = `${englishWeekdays[today.getDay()]}, ${String(today.getDate()).padStart(2, "0")} ${englishMonths[today.getMonth()]}, ${today.getFullYear()}`;
+      thaiDate.dataset.englishDate = englishDate;
+      thaiDate.setAttribute("aria-label", `${thaiDate.textContent}; English: ${englishDate}`);
+    }
+
+    function optionLabel(answer) {
+      return `${answer.letter} - ${answer.english}`;
+    }
+
+    function plainMetadataValue(field) {
+      if (!field?.value) return "";
+      const documentFragment = new DOMParser().parseFromString(field.value, "text/html");
+      return documentFragment.body.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    async function requestCommons(params) {
+      params.set("action", "query");
+      params.set("format", "json");
+      params.set("origin", "*");
+      const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`);
+      if (!response.ok) throw new Error(`Wikimedia request failed with status ${response.status}`);
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.info || "Wikimedia returned an error");
+      return data;
+    }
+
+    async function fetchRegionPhoto(theme) {
+      const category = regionPhotoCategories[theme];
+      const listParams = new URLSearchParams({
+        list: "categorymembers",
+        cmtitle: `Category:${category}`,
+        cmnamespace: "6",
+        cmtype: "file",
+        cmlimit: "200"
+      });
+      const listData = await requestCommons(listParams);
+      const candidates = (listData.query?.categorymembers || []).filter((file) =>
+        /\.(jpe?g|png|webp)$/i.test(file.title)
+      );
+      if (!candidates.length) throw new Error(`No photos found for ${category}`);
+
+      const selected = candidates[Math.floor(Math.random() * candidates.length)];
+      const infoParams = new URLSearchParams({
+        pageids: String(selected.pageid),
+        prop: "imageinfo",
+        iiprop: "url|mime|extmetadata",
+        iiurlwidth: "900"
+      });
+      const infoData = await requestCommons(infoParams);
+      const page = Object.values(infoData.query?.pages || {})[0];
+      const imageInfo = page?.imageinfo?.[0];
+      if (!imageInfo?.thumburl) throw new Error(`No display image found for ${selected.title}`);
+
+      const metadata = imageInfo.extmetadata || {};
+      const title = selected.title.replace(/^File:/, "").replace(/\.[^.]+$/, "");
+      return {
+        src: imageInfo.thumburl,
+        pageUrl: imageInfo.descriptionurl,
+        alt: `${regionPhotoLabels[theme]}: ${title}`,
+        caption: `${title}, ${regionPhotoLabels[theme]}.`,
+        artist: plainMetadataValue(metadata.Artist) || "Wikimedia Commons contributor",
+        license: plainMetadataValue(metadata.LicenseShortName) || "license details",
+        licenseUrl: plainMetadataValue(metadata.LicenseUrl) || imageInfo.descriptionurl
+      };
+    }
+
+    function renderArtStatus(message) {
+      const status = document.createElement("div");
+      status.className = "art-status";
+      status.textContent = message;
+      themeArt.replaceChildren(status);
+    }
+
+    function buildPhoto(photo, theme, positionText = "") {
+      const media = document.createElement("div");
+      media.className = "theme-media";
+
+      const image = document.createElement("img");
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.decoding = "async";
+      image.addEventListener("error", () => {
+        if (image.isConnected) renderArtStatus(`${regionPhotoLabels[theme]} photo unavailable`);
+      }, { once: true });
+      media.append(image);
+
+      const caption = document.createElement("figcaption");
+      caption.className = "photo-credit";
+
+      const description = document.createElement("span");
+      description.className = "photo-description";
+      description.textContent = photo.caption;
+
+      const attribution = document.createElement("span");
+      attribution.className = "photo-attribution";
+      const sourceLink = document.createElement("a");
+      sourceLink.href = photo.pageUrl;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = `Photo: ${photo.artist}`;
+
+      const separator = document.createElement("span");
+      separator.setAttribute("aria-hidden", "true");
+      separator.textContent = "·";
+
+      const licenseLink = document.createElement("a");
+      licenseLink.href = photo.licenseUrl || photo.pageUrl;
+      licenseLink.target = "_blank";
+      licenseLink.rel = "noopener noreferrer";
+      licenseLink.textContent = photo.license;
+
+      attribution.append(sourceLink, separator, licenseLink);
+      if (positionText) {
+        const position = document.createElement("span");
+        position.className = "photo-position";
+        position.textContent = positionText;
+        attribution.append(position);
+      }
+      caption.append(description, attribution);
+      return { media, caption };
+    }
+
+    function renderRegionPhoto(photo, theme) {
+      const { media, caption } = buildPhoto(photo, theme);
+      themeArt.replaceChildren(media, caption);
+    }
+
+    function renderIsanPhoto() {
+      const photo = isanPhotos[isanPhotoIndex];
+      const { media, caption } = buildPhoto(
+        photo,
+        "isan",
+        `${isanPhotoIndex + 1} of ${isanPhotos.length}`
+      );
+
+      const previousButton = document.createElement("button");
+      previousButton.type = "button";
+      previousButton.className = "art-nav art-nav-prev";
+      previousButton.setAttribute("aria-label", "Previous Isan photo");
+      previousButton.title = "Previous photo";
+      previousButton.textContent = "‹";
+      previousButton.addEventListener("click", () => {
+        isanPhotoIndex = (isanPhotoIndex - 1 + isanPhotos.length) % isanPhotos.length;
+        renderIsanPhoto();
+      });
+
+      const nextButton = document.createElement("button");
+      nextButton.type = "button";
+      nextButton.className = "art-nav art-nav-next";
+      nextButton.setAttribute("aria-label", "Next Isan photo");
+      nextButton.title = "Next photo";
+      nextButton.textContent = "›";
+      nextButton.addEventListener("click", () => {
+        isanPhotoIndex = (isanPhotoIndex + 1) % isanPhotos.length;
+        renderIsanPhoto();
+      });
+
+      media.append(previousButton, nextButton);
+      themeArt.replaceChildren(media, caption);
+    }
+
+    async function renderThemeArt(theme) {
+      const selectedTheme = regionPhotoCategories[theme] ? theme : "north";
+      const requestId = ++themeArtRequestId;
+
+      if (selectedTheme === "isan") {
+        themeArt.removeAttribute("aria-busy");
+        renderIsanPhoto();
+        return;
+      }
+
+      themeArt.setAttribute("aria-busy", "true");
+      renderArtStatus(`Loading ${regionPhotoLabels[selectedTheme]} photo...`);
+
+      try {
+        if (!regionPhotoCache[selectedTheme] && !regionPhotoRequests[selectedTheme]) {
+          regionPhotoRequests[selectedTheme] = fetchRegionPhoto(selectedTheme)
+            .then((photo) => {
+              regionPhotoCache[selectedTheme] = photo;
+              return photo;
+            })
+            .finally(() => {
+              delete regionPhotoRequests[selectedTheme];
+            });
+        }
+        const photo = regionPhotoCache[selectedTheme] || await regionPhotoRequests[selectedTheme];
+        if (requestId !== themeArtRequestId) return;
+        renderRegionPhoto(photo, selectedTheme);
+      } catch (error) {
+        if (requestId !== themeArtRequestId) return;
+        console.warn(error);
+        renderArtStatus(`${regionPhotoLabels[selectedTheme]} photo unavailable`);
+      } finally {
+        if (requestId === themeArtRequestId) themeArt.removeAttribute("aria-busy");
+      }
+    }
+
+    function renderAnswerBank() {
+      answerBank.innerHTML = answers.map((answer) => `
+        <div class="bank-item" data-letter="${answer.letter}">
+          <span class="letter" aria-hidden="true">${answer.letter}</span>
+          <span>${answer.english}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const options = answers.map((answer) => `<option value="${answer.letter}">${optionLabel(answer)}</option>`).join("");
+      quizList.innerHTML = nouns.map((noun) => `
+        <li class="quiz-card" id="card-${noun.number}">
+          <div class="word-row">
+            <span class="number">${noun.number}</span>
+            <div>
+              <span class="thai-word" lang="th">${noun.thai}, ${noun.classifier}</span>
+              <span class="roman">${noun.roman}, ${noun.classifierRoman}</span>
+            </div>
+          </div>
+          <div>
+            <label for="answer-${noun.number}">English match for ${noun.thai}, ${noun.classifier}</label>
+            <select id="answer-${noun.number}" name="answer-${noun.number}" data-number="${noun.number}">
+              <option value="">Select a letter</option>
+              ${options}
+            </select>
+          </div>
+          <p class="feedback" id="feedback-${noun.number}"></p>
+        </li>
+      `).join("");
+    }
+
+    function updateProgress() {
+      const answered = nouns.filter((noun) => document.getElementById(`answer-${noun.number}`).value).length;
+      progressText.textContent = `${answered} of ${nouns.length} answered`;
+    }
+
+    function updateAnswerBankState() {
+      const selectedLetters = new Set(
+        Array.from(form.querySelectorAll("select[data-number]"), (select) => select.value).filter(Boolean)
+      );
+      answerBank.querySelectorAll(".bank-item").forEach((item) => {
+        const isUsed = selectedLetters.has(item.dataset.letter);
+        item.classList.toggle("used", isUsed);
+        item.setAttribute(
+          "aria-label",
+          `${item.dataset.letter} ${answerByLetter[item.dataset.letter].english}${isUsed ? ", selected" : ""}`
+        );
+      });
+    }
+
+    function resultLine(noun) {
+      const selected = document.getElementById(`answer-${noun.number}`).value;
+      const selectedText = selected ? optionLabel(answerByLetter[selected]) : "No answer";
+      const correctText = optionLabel(answerByLetter[noun.correct]);
+      return {
+        selected,
+        isCorrect: selected === noun.correct,
+        email: `${noun.number}. ${noun.thai}, ${noun.classifier} (${noun.roman}, ${noun.classifierRoman}) - selected: ${selectedText}; correct: ${correctText}`,
+        html: `
+          <div class="result-item">
+            <strong>${noun.number}. <span lang="th">${noun.thai}, ${noun.classifier}</span> (${noun.roman}, ${noun.classifierRoman})</strong><br>
+            Your answer: ${selectedText}<br>
+            Correct answer: ${correctText}
+          </div>
+        `
+      };
+    }
+
+    function buildMailto(score, lines) {
+      const name = studentName.value.trim() || "Student";
+      const subject = `Thai 101 Food Nouns Quiz Results - ${name}`;
+      const body = [
+        "Thai 101 Food Nouns Matching Quiz Results",
+        "",
+        `Student: ${name}`,
+        `Score: ${score} / ${nouns.length} (${Math.round((score / nouns.length) * 100)}%)`,
+        "",
+        "Answers:",
+        ...lines.map((line) => line.email)
+      ].join("\n");
+
+      return `mailto:school@watsacramento.org,cayce2514@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function scoreQuiz(event) {
+      event.preventDefault();
+      const lines = nouns.map(resultLine);
+      const score = lines.filter((line) => line.isCorrect).length;
+
+      lines.forEach((line, index) => {
+        const noun = nouns[index];
+        const card = document.getElementById(`card-${noun.number}`);
+        const feedback = document.getElementById(`feedback-${noun.number}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(line.isCorrect ? "correct" : "incorrect");
+        feedback.textContent = line.isCorrect
+          ? "Correct"
+          : `Correct answer: ${optionLabel(answerByLetter[noun.correct])}`;
+      });
+
+      scoreText.textContent = `${score} / ${nouns.length}`;
+      scoreNote.textContent = score === nouns.length
+        ? "Excellent work. Your email draft is ready."
+        : "Review the corrections below, then open the email draft when you are ready.";
+      resultGrid.innerHTML = lines.map((line) => line.html).join("");
+      resultGrid.append(emailAction);
+      emailLink.href = buildMailto(score, lines);
+      emailAction.classList.remove("hidden");
+      emailNote.textContent = "Email draft prepared for school@watsacramento.org and cayce2514@gmail.com.";
+      results.classList.remove("hidden");
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetQuiz() {
+      form.reset();
+      document.querySelectorAll(".quiz-card").forEach((card) => {
+        card.classList.remove("correct", "incorrect");
+      });
+      document.querySelectorAll(".feedback").forEach((item) => {
+        item.textContent = "";
+      });
+      results.classList.add("hidden");
+      resultGrid.innerHTML = "";
+      emailAction.classList.add("hidden");
+      emailLink.removeAttribute("href");
+      emailNote.textContent = "";
+      updateProgress();
+      updateAnswerBankState();
+      document.getElementById("answer-1").focus();
+    }
+
+    document.getElementById("theme").addEventListener("change", (event) => {
+      document.body.dataset.theme = event.target.value;
+      renderThemeArt(event.target.value);
+    });
+
+    form.addEventListener("submit", scoreQuiz);
+    form.addEventListener("change", () => {
+      updateProgress();
+      updateAnswerBankState();
+    });
+    document.getElementById("resetButton").addEventListener("click", resetQuiz);
+
+    renderAnswerBank();
+    renderQuiz();
+    renderThaiDate();
+    renderThemeArt(document.body.dataset.theme);
+    updateProgress();
+    updateAnswerBankState();
+  </script>
+</body>
+</html>
