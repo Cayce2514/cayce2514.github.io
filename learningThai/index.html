@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Thai 101 practice hub for vocabulary matching quizzes.">
-  <title>Learn Thai | Thai 101 Quiz Library</title>
+  <meta name="description" content="A Thai 101 practice hub for quizzes and lesson plans.">
+  <title>Learn Thai | Thai 101 Library</title>
   <style>
     :root {
       color-scheme: light;
@@ -483,6 +483,43 @@
       padding: 18px;
     }
 
+    .resource-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      margin-top: 18px;
+      padding: 18px;
+    }
+
+    .resource-icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--panel-solid) 78%, var(--accent-3));
+      font-size: 1.7rem;
+    }
+
+    .resource-link h2 {
+      margin: 0.25rem 0 0;
+      font-family: var(--heading-font);
+      font-size: 1.7rem;
+      line-height: 1.15;
+    }
+
+    .resource-link p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .resource-link .button {
+      min-width: 190px;
+      margin-top: 0;
+    }
+
     .how-to-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -538,6 +575,18 @@
 
       .how-to-grid {
         grid-template-columns: 1fr;
+      }
+
+      .resource-link {
+        display: block;
+      }
+
+      .resource-link .resource-icon {
+        margin-bottom: 12px;
+      }
+
+      .resource-link .button {
+        margin-top: 14px;
       }
     }
 
@@ -651,6 +700,18 @@
           <strong>2 quizzes</strong>
           <span>Vocabulary matching practice · แบบฝึกหัดจับคู่คำศัพท์</span>
         </div>
+      </section>
+
+      <section class="panel resource-link" aria-labelledby="lesson-plans-heading">
+        <div class="resource-icon" aria-hidden="true">📚</div>
+        <div>
+          <p class="course">Lesson Plans · แผนการสอน</p>
+          <h2 id="lesson-plans-heading">Study with a guided lesson</h2>
+          <p>Browse 20 downloadable lesson-plan documents for vocabulary and conversation practice.</p>
+        </div>
+        <a class="button" href="lessonplan/">
+          Open lesson plans <span aria-hidden="true">→</span>
+        </a>
       </section>
 
       <section class="panel quiz-library" aria-labelledby="library-heading">
