@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantsNFarm - Organic & Modern Farm Hub</title>
+    <style>
+        :root {
+            --color-primary: #4CAF50; /* Organic Green */
+            --color-secondary: #8BC34A; /* Lighter Green */
+            --color-background: #F5F5F5; /* Light off-white */
+            --color-text: #333;
+            --color-accent: #A5D6A7; /* Soft Mint */
+            --font-primary: 'Georgia', serif;
+            --font-secondary: 'Helvetica Neue', sans-serif;
+        }
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-family: var(--font-secondary);
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h2 {
+            font-family: var(--font-secondary);
+            color: var(--color-primary);
+            border-bottom: 3px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 2em;
+        }
+        .section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            color: var(--color-primary);
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PlantsNFarm</h1>
+        <p>Cultivating Nature: Your Hub for Organic Plants, Tools, Supplies, and Techniques.</p>
+    </header>
+    <div class="container">
+
+        <section class="section">
+            <h2>🌱 Plant Library</h2>
+            <p>Explore our curated collection of plant varieties, care guides, and botanical information to bring your garden to life.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Herb Collection</h3>
+                    <p>Discover essential culinary and medicinal herbs and their growing requirements.</p>
+                </div>
+                <div class="card">
+                    <h3>Ornamental Blooms</h3>
+                    <p>Find beautiful flowering plants for your garden and indoor spaces.</p>
+                </div>
+                <div class="card">
+                    <h3>Vegetable Garden</h3>
+                    <p>Detailed guides for growing organic vegetables successfully.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🛠️ Farm Tools</h2>
+            <p>Access high-quality tools and guides to make your farming and gardening tasks efficient and rewarding.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Hand Tools Guide</h3>
+                    <p>Learn the proper use and maintenance of essential gardening tools.</p>
+                </div>
+                <div class="card">
+                    <h3>Composting Basics</h3>
+                    <p>Techniques for creating rich, organic compost from farm waste.</p>
+                </div>
+                <div class="card">
+                    <h3>Soil Testing</h3>
+                    <p>Understand your soil composition to optimize plant health.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📦 Farm Supplies</h2>
+            <p>Source high-quality, organic supplies for sustainable and healthy cultivation.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Organic Seeds</h3>
+                    <p>Access a selection of non-GMO, organic seeds for diverse planting.</p>
+                </div>
+                <div class="card">
+                    <h3>Compost Mixes</h3>
+                    <p>Explore recipes for natural, balanced soil amendments.</p>
+                </div>
+                <div class="card">
+                    <h3>Natural Pest Control</h3>
+                    <p>Learn organic methods to manage pests without harsh chemicals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>📚 Farm Techniques</h2>
+            <p>Deep dive into proven, organic farming techniques to enhance your yield and sustainability.</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Organic Rotation</h3>
+                    <p>Implement crop rotation strategies for long-term soil health.</p>
+                </div>
+                <div class="card">
+                    <h3>Water Conservation</h3>
+                    <p>Learn efficient watering methods for water-wise gardening.</p>
+                </div>
+                <div class="card">
+                    <h3>Permaculture Design</h3>
+                    <p>Principles of permaculture for designing self-sustaining farm ecosystems.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
