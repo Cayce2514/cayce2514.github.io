@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thai flashcards for Thai Street Food (อาหารข้างทาง).">
+  <title>Thai Street Food (อาหารข้างทาง) Flashcards · Learn Thai</title>
+  <link rel="stylesheet" href="../lesson.css">
+  <link rel="stylesheet" href="flashcards.css">
+</head>
+<body data-theme="north">
+  <div class="site-shell">
+    <header class="masthead">
+      <div class="masthead-rule"></div>
+      <div class="masthead-inner">
+        <a class="brand" href="../../" aria-label="Learn Thai home"><span class="brand-mark">ภ</span><span>Learn Thai</span></a>
+        <div class="masthead-tools">
+          <time id="thai-date" datetime=""></time>
+          <div class="theme-switcher" aria-label="Choose a regional color theme">
+            <button type="button" data-theme-choice="north" aria-label="North theme"></button>
+            <button type="button" data-theme-choice="isan" aria-label="Isan theme"></button>
+            <button type="button" data-theme-choice="central" aria-label="Central theme"></button>
+            <button type="button" data-theme-choice="south" aria-label="South theme"></button>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-rule bottom"></div>
+    </header>
+
+    <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Learn Thai</a><span aria-hidden="true">/</span><a href="../index.html">Lesson plans</a><span aria-hidden="true">/</span><span>Flashcards</span></nav>
+      <section class="hero flashcard-hero">
+        <div>
+          <p class="eyebrow">Thai vocabulary · แฟลชการ์ด</p>
+          <h1>Thai Street Food (อาหารข้างทาง) Flashcards</h1>
+          <p class="hero-copy">See the Thai word and transliteration first. Click the card to rotate it and reveal the English meaning.</p>
+        </div>
+        <aside class="hero-aside"><p><strong>53 cards</strong>Click, tap, or press Space to flip. Use the arrows to move through the lesson.</p></aside>
+      </section>
+
+      <section class="flashcard-workspace" aria-label="Flashcards">
+        <div class="flashcard-meta"><span id="card-topic">Thai Street Food (อาหารข้างทาง)</span><span class="flashcard-counter" id="card-counter">1 / 53</span></div>
+        <button class="flashcard" id="flashcard" type="button" aria-pressed="false" aria-label="Flashcard 1 of 53. Click to reveal the English meaning.">
+          <span class="flashcard-inner">
+            <span class="flashcard-face flashcard-front">
+              <span class="flashcard-label">Thai</span>
+              <span class="flashcard-word" id="thai-word"></span>
+              <span class="flashcard-roman" id="roman"></span>
+              <span class="flashcard-hint">Click to reveal English</span>
+            </span>
+            <span class="flashcard-face flashcard-back">
+              <span class="flashcard-label">English</span>
+              <span class="flashcard-english" id="english"></span>
+              <span class="flashcard-hint">Click to return to Thai</span>
+            </span>
+          </span>
+        </button>
+        <div class="flashcard-controls" aria-label="Flashcard navigation">
+          <button class="flashcard-control" id="previous-card" type="button" aria-label="Previous flashcard">←</button>
+          <span class="flashcard-count" id="flashcard-status" aria-live="polite">Card 1 of 53</span>
+          <button class="flashcard-control" id="next-card" type="button" aria-label="Next flashcard">→</button>
+        </div>
+        <button class="shuffle-button" id="shuffle-cards" type="button">Shuffle flashcards</button>
+        <p class="flashcard-note"><a href="../thai_street_food_lesson.html">Read the full lesson plan</a> · <a href="../index.html">Back to lesson plans</a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>Learn Thai · ภาษาไทย</span><span>Flashcards from the lesson vocabulary</span></footer>
+  </div>
+  <script>
+    window.LESSON_TITLE = "Thai Street Food (อาหารข้างทาง)";
+    window.FLASHCARDS = [{"thai": "สวัสดีครับ/ค่ะ", "roman": "sà-wàd-dii khráp/khâ", "english": "Hello."}, {"thai": "อาหารข้างทาง", "roman": "aa-hǎan khâang-thaang", "english": "street food"}, {"thai": "ร้าน", "roman": "ráan", "english": "shop/stall"}, {"thai": "ร้านรถเข็น", "roman": "ráan rót-khěn", "english": "pushcart stall"}, {"thai": "แผงลอย", "roman": "phǎaeng lɔɔi", "english": "street stall (stand)"}, {"thai": "ตลาด", "roman": "tà-làad", "english": "market"}, {"thai": "ตลาดกลางคืน", "roman": "tà-làad glaang khʉʉn", "english": "night market"}, {"thai": "คิว", "roman": "khiw", "english": "queue/line"}, {"thai": "เมนู", "roman": "may-nuu", "english": "menu"}, {"thai": "ถุง", "roman": "thǔng", "english": "plastic bag"}, {"thai": "กล่อง", "roman": "glɔ̀ɔng", "english": "food box"}, {"thai": "ช้อน", "roman": "chɔ́ɔn", "english": "spoon"}, {"thai": "ส้อม", "roman": "sɔ̂ɔm", "english": "fork"}, {"thai": "ตะเกียบ", "roman": "dtà-gìap", "english": "chopsticks"}, {"thai": "กินที่นี่", "roman": "gin thîi nîi", "english": "eat here"}, {"thai": "กลับบ้าน", "roman": "glàb bâan", "english": "to go / take away"}, {"thai": "ใส่เพิ่ม...", "roman": "sài phə̂əm ...", "english": "add extra ..."}, {"thai": "เผ็ดไหม", "roman": "phèd mái", "english": "is it spicy?"}, {"thai": "เผ็ดน้อย", "roman": "phèd nɔ́i", "english": "a little spicy"}, {"thai": "เผ็ดกลาง", "roman": "phèd glaang", "english": "medium spicy"}, {"thai": "เผ็ดมาก", "roman": "phèd mâag", "english": "very spicy"}, {"thai": "ใส่น้ำแข็งไหม", "roman": "sài náam-khǎeng mái", "english": "add ice?"}, {"thai": "อร่อย", "roman": "à-rɔ̀i", "english": "delicious"}, {"thai": "หวาน", "roman": "wǎan", "english": "sweet"}, {"thai": "เค็ม", "roman": "khem", "english": "salty"}, {"thai": "เปรี้ยว", "roman": "bprîao", "english": "sour"}, {"thai": "มัน", "roman": "man", "english": "oily; rich"}, {"thai": "เผ็ด", "roman": "phèd", "english": "spicy"}, {"thai": "ผัก", "roman": "phàg", "english": "vegetables"}, {"thai": "เนื้อ", "roman": "nʉ́ʉa", "english": "meat"}, {"thai": "หมู", "roman": "mǔu", "english": "pork"}, {"thai": "ไก่", "roman": "gài", "english": "chicken"}, {"thai": "กุ้ง", "roman": "gûng", "english": "shrimp"}, {"thai": "ปลา", "roman": "bplaa", "english": "fish"}, {"thai": "ถั่วลิสง", "roman": "thùa-lí-sǒng", "english": "peanuts"}, {"thai": "ผักชี", "roman": "phàg-chii", "english": "cilantro"}, {"thai": "น้ำปลา", "roman": "náam-bplaa", "english": "fish sauce"}, {"thai": "พริก", "roman": "phrík", "english": "chili"}, {"thai": "มะนาว", "roman": "má-naao", "english": "lime"}, {"thai": "ก๋วยเตี๋ยว", "roman": "gǔay-dtǐao", "english": "noodles"}, {"thai": "ก๋วยเตี๋ยวน้ำ", "roman": "gǔay-dtǐao náam", "english": "noodle soup"}, {"thai": "ก๋วยเตี๋ยวแห้ง", "roman": "gǔay-dtǐao hɛ̂ɛng", "english": "dry noodles (no soup)"}, {"thai": "ผัดไทย", "roman": "phàd thai", "english": "pad thai"}, {"thai": "ข้าวผัด", "roman": "khâao phàd", "english": "fried rice"}, {"thai": "ส้มตำ", "roman": "sôm-dtam", "english": "papaya salad"}, {"thai": "หมูปิ้ง", "roman": "mǔu bpîng", "english": "grilled pork skewers"}, {"thai": "ไก่ย่าง", "roman": "gài yâang", "english": "grilled chicken"}, {"thai": "ลูกชิ้น", "roman": "lûug-chîn", "english": "meatballs"}, {"thai": "ปิ้งย่าง", "roman": "bpîng-yâang", "english": "grilled foods"}, {"thai": "น้ำอ้อย", "roman": "náam ôi", "english": "sugarcane juice"}, {"thai": "ชาเย็น", "roman": "chaa yen", "english": "Thai iced tea"}, {"thai": "กินที่นี่ / กลับบ้าน", "roman": "gin thîi nîi / glàb bâan", "english": "Eat here / to go."}, {"thai": "กินที่นี่ / กลับบ้าน", "roman": "gin thîi nîi / glàb bâan", "english": "eat here / to go"}];
+  </script>
+  <script src="../lesson-theme.js"></script>
+  <script src="flashcards.js"></script>
+</body>
+</html>
