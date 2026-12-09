@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Thai-to-English matching quiz based on the Thai Street Food (อาหารข้างทาง) lesson plan.">
+  <title>Thai Street Food (อาหารข้างทาง) Quiz · Learn Thai</title>
+  <link rel="stylesheet" href="../lessonplan/lesson.css">
+  <link rel="stylesheet" href="lesson-quiz.css">
+</head>
+<body data-theme="north">
+  <div class="site-shell">
+    <header class="masthead">
+      <div class="masthead-rule"></div>
+      <div class="masthead-inner">
+        <a class="brand" href="../" aria-label="Learn Thai home"><span class="brand-mark">ภ</span><span>Learn Thai</span></a>
+        <div class="masthead-tools">
+          <time id="thai-date" datetime=""></time>
+          <div class="theme-switcher" aria-label="Choose a regional color theme">
+            <button type="button" data-theme-choice="north" aria-label="North theme"></button>
+            <button type="button" data-theme-choice="isan" aria-label="Isan theme"></button>
+            <button type="button" data-theme-choice="central" aria-label="Central theme"></button>
+            <button type="button" data-theme-choice="south" aria-label="South theme"></button>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-rule bottom"></div>
+    </header>
+
+    <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Learn Thai</a><span aria-hidden="true">/</span><a href="index.html">Quiz library</a><span aria-hidden="true">/</span><span aria-current="page">Thai Street Food (อาหารข้างทาง)</span></nav>
+
+      <section class="hero quiz-hero">
+        <div>
+          <p class="eyebrow">Lesson quiz · ไทย–อังกฤษ</p>
+          <h1>Thai Street Food (อาหารข้างทาง) Quiz</h1>
+          <p class="hero-copy">Match Thai vocabulary from this lesson with its English meaning. Transliteration is shown when it is listed in the source lesson.</p>
+        </div>
+        <aside class="hero-aside"><p><strong>16 questions</strong>Use the answer bank once for each Thai item, then review your score.</p></aside>
+      </section>
+
+      <section id="quiz" class="panel quiz-workspace" aria-labelledby="quiz-heading">
+        <div class="quiz-head">
+          <div>
+            <p class="eyebrow">Thai-to-English matching</p>
+            <h2 id="quiz-heading">Match the lesson vocabulary</h2>
+            <p>Each answer is used once. Missing source transliterations use the project placeholder.</p>
+          </div>
+          <p class="quiz-progress" id="quiz-progress" aria-live="polite">0 of 16 answered</p>
+        </div>
+
+        <div class="quiz-answer-bank" aria-labelledby="answer-bank-heading">
+          <h3 id="answer-bank-heading">English answer bank</h3>
+          <p>Choose the English meaning that matches each Thai word or phrase.</p>
+          <div class="quiz-answer-grid" id="quiz-answer-bank"></div>
+        </div>
+
+        <form id="quiz-form" novalidate>
+          <ol class="quiz-list" id="quiz-list"></ol>
+          <div class="quiz-actions">
+            <button class="button" type="submit">Submit answers</button>
+            <button class="button secondary" type="button" id="reset-quiz">Reset quiz</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="quiz-results" class="panel quiz-results hidden" aria-labelledby="results-heading" aria-live="polite">
+        <h2 id="results-heading">Results</h2>
+        <p class="quiz-score" id="quiz-score"></p>
+        <p class="hero-copy" id="quiz-score-note"></p>
+        <div class="quiz-result-grid" id="quiz-result-grid"></div>
+      </section>
+
+      <p class="quiz-source">Based on <a href="../lessonplan/thai_street_food_lesson.html">the full lesson plan</a>. <a href="../lessonplan/flashcards/thai-street-food-lesson.html">Review the lesson flashcards</a> or <a href="index.html">return to the quiz library</a>.</p>
+    </main>
+
+    <footer class="site-footer"><span>Learn Thai · ภาษาไทย</span><span>Lesson-plan quiz</span></footer>
+  </div>
+  <script>window.LESSON_QUIZ = {"title":"Thai Street Food (อาหารข้างทาง)","sourceHref":"thai_street_food_lesson.html","flashSlug":"thai-street-food-lesson","questions":[{"number":"1","id":"1","thai":"สวัสดีครับ/ค่ะ","roman":"sà-wàd-dii khráp/khâ","correct":"N"},{"number":"2","id":"2","thai":"ร้านรถเข็น","roman":"ráan rót-khěn","correct":"C"},{"number":"3","id":"3","thai":"คิว","roman":"khiw","correct":"M"},{"number":"4","id":"4","thai":"กล่อง","roman":"glɔ̀ɔng","correct":"K"},{"number":"5","id":"5","thai":"กินที่นี่","roman":"gin thîi nîi","correct":"G"},{"number":"6","id":"6","thai":"เผ็ดไหม","roman":"phèd mái","correct":"I"},{"number":"7","id":"7","thai":"ใส่น้ำแข็งไหม","roman":"sài náam-khǎeng mái","correct":"J"},{"number":"8","id":"8","thai":"เค็ม","roman":"khem","correct":"O"},{"number":"9","id":"9","thai":"ผัก","roman":"phàg","correct":"D"},{"number":"10","id":"10","thai":"ไก่","roman":"gài","correct":"H"},{"number":"11","id":"11","thai":"ผักชี","roman":"phàg-chii","correct":"A"},{"number":"12","id":"12","thai":"มะนาว","roman":"má-naao","correct":"F"},{"number":"13","id":"13","thai":"ผัดไทย","roman":"phàd thai","correct":"L"},{"number":"14","id":"14","thai":"หมูปิ้ง","roman":"mǔu bpîng","correct":"E"},{"number":"15","id":"15","thai":"น้ำอ้อย","roman":"náam ôi","correct":"P"},{"number":"16","id":"16","thai":"กินที่นี่ / กลับบ้าน","roman":"gin thîi nîi / glàb bâan","correct":"B"}],"answers":[{"letter":"A","english":"cilantro"},{"letter":"B","english":"eat here / to go"},{"letter":"C","english":"pushcart stall"},{"letter":"D","english":"vegetables"},{"letter":"E","english":"grilled pork skewers"},{"letter":"F","english":"lime"},{"letter":"G","english":"eat here"},{"letter":"H","english":"chicken"},{"letter":"I","english":"is it spicy?"},{"letter":"J","english":"add ice?"},{"letter":"K","english":"food box"},{"letter":"L","english":"pad thai"},{"letter":"M","english":"queue/line"},{"letter":"N","english":"Hello."},{"letter":"O","english":"salty"},{"letter":"P","english":"sugarcane juice"}]};</script>
+  <script src="../lessonplan/lesson-theme.js"></script>
+  <script src="lesson-quiz.js"></script>
+</body>
+</html>

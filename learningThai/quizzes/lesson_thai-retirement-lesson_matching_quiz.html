@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Thai-to-English matching quiz based on the 1-Hour Thai Lesson Retiring and Enjoying Retirement lesson plan.">
+  <title>1-Hour Thai Lesson Retiring and Enjoying Retirement Quiz · Learn Thai</title>
+  <link rel="stylesheet" href="../lessonplan/lesson.css">
+  <link rel="stylesheet" href="lesson-quiz.css">
+</head>
+<body data-theme="north">
+  <div class="site-shell">
+    <header class="masthead">
+      <div class="masthead-rule"></div>
+      <div class="masthead-inner">
+        <a class="brand" href="../" aria-label="Learn Thai home"><span class="brand-mark">ภ</span><span>Learn Thai</span></a>
+        <div class="masthead-tools">
+          <time id="thai-date" datetime=""></time>
+          <div class="theme-switcher" aria-label="Choose a regional color theme">
+            <button type="button" data-theme-choice="north" aria-label="North theme"></button>
+            <button type="button" data-theme-choice="isan" aria-label="Isan theme"></button>
+            <button type="button" data-theme-choice="central" aria-label="Central theme"></button>
+            <button type="button" data-theme-choice="south" aria-label="South theme"></button>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-rule bottom"></div>
+    </header>
+
+    <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Learn Thai</a><span aria-hidden="true">/</span><a href="index.html">Quiz library</a><span aria-hidden="true">/</span><span aria-current="page">1-Hour Thai Lesson Retiring and Enjoying Retirement</span></nav>
+
+      <section class="hero quiz-hero">
+        <div>
+          <p class="eyebrow">Lesson quiz · ไทย–อังกฤษ</p>
+          <h1>1-Hour Thai Lesson Retiring and Enjoying Retirement Quiz</h1>
+          <p class="hero-copy">Match Thai vocabulary from this lesson with its English meaning. Transliteration is shown when it is listed in the source lesson.</p>
+        </div>
+        <aside class="hero-aside"><p><strong>16 questions</strong>Use the answer bank once for each Thai item, then review your score.</p></aside>
+      </section>
+
+      <section id="quiz" class="panel quiz-workspace" aria-labelledby="quiz-heading">
+        <div class="quiz-head">
+          <div>
+            <p class="eyebrow">Thai-to-English matching</p>
+            <h2 id="quiz-heading">Match the lesson vocabulary</h2>
+            <p>Each answer is used once. Missing source transliterations use the project placeholder.</p>
+          </div>
+          <p class="quiz-progress" id="quiz-progress" aria-live="polite">0 of 16 answered</p>
+        </div>
+
+        <div class="quiz-answer-bank" aria-labelledby="answer-bank-heading">
+          <h3 id="answer-bank-heading">English answer bank</h3>
+          <p>Choose the English meaning that matches each Thai word or phrase.</p>
+          <div class="quiz-answer-grid" id="quiz-answer-bank"></div>
+        </div>
+
+        <form id="quiz-form" novalidate>
+          <ol class="quiz-list" id="quiz-list"></ol>
+          <div class="quiz-actions">
+            <button class="button" type="submit">Submit answers</button>
+            <button class="button secondary" type="button" id="reset-quiz">Reset quiz</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="quiz-results" class="panel quiz-results hidden" aria-labelledby="results-heading" aria-live="polite">
+        <h2 id="results-heading">Results</h2>
+        <p class="quiz-score" id="quiz-score"></p>
+        <p class="hero-copy" id="quiz-score-note"></p>
+        <div class="quiz-result-grid" id="quiz-result-grid"></div>
+      </section>
+
+      <p class="quiz-source">Based on <a href="../lessonplan/thai_retirement_lesson.html">the full lesson plan</a>. <a href="../lessonplan/flashcards/thai-retirement-lesson.html">Review the lesson flashcards</a> or <a href="index.html">return to the quiz library</a>.</p>
+    </main>
+
+    <footer class="site-footer"><span>Learn Thai · ภาษาไทย</span><span>Lesson-plan quiz</span></footer>
+  </div>
+  <script>window.LESSON_QUIZ = {"title":"1-Hour Thai Lesson Retiring and Enjoying Retirement","sourceHref":"thai_retirement_lesson.html","flashSlug":"thai-retirement-lesson","questions":[{"number":"1","id":"1","thai":"เกษียณ","roman":"ga-sian","correct":"A"},{"number":"2","id":"2","thai":"ชีวิตหลังเกษียณ","roman":"chee-wit lang ga-sian","correct":"B"},{"number":"3","id":"3","thai":"เวลาว่าง","roman":"way-laa wang","correct":"I"},{"number":"4","id":"4","thai":"งานอดิเรก","roman":"ngaan a-di-rek","correct":"K"},{"number":"5","id":"5","thai":"ทำสวน","roman":"tham suan","correct":"C"},{"number":"6","id":"6","thai":"ออกกำลังกาย","roman":"ok gam-lang-gaai","correct":"J"},{"number":"7","id":"7","thai":"อ่านหนังสือ","roman":"aan nang-sue","correct":"F"},{"number":"8","id":"8","thai":"ท่องเที่ยว","roman":"thong-thiao","correct":"L"},{"number":"9","id":"9","thai":"สุขภาพ","roman":"suk-kha-phaap","correct":"E"},{"number":"10","id":"10","thai":"ตรวจสุขภาพ","roman":"truat suk-kha-phaap","correct":"D"},{"number":"11","id":"11","thai":"มีความสุข","roman":"mii khwaam-suk","correct":"G"},{"number":"12","id":"12","thai":"งบประมาณ","roman":"ngop bpra-maan","correct":"M"},{"number":"13","id":"13","thai":"ค่าใช้จ่าย","roman":"khaa chai-jaai","correct":"H"},{"number":"14","id":"14","thai":"มีความสุข","roman":"mii khwaam-suk","correct":"N"},{"number":"15","id":"15","thai":"มีเวลาว่างเยอะขึ้น","roman":"mii way-laa wang yoe kheun","correct":"O"},{"number":"16","id":"16","thai":"วางแผน","roman":"waang-phaen","correct":"P"}],"answers":[{"letter":"A","english":"to retire; retirement"},{"letter":"B","english":"life after retirement"},{"letter":"C","english":"to garden"},{"letter":"D","english":"health checkup"},{"letter":"E","english":"health"},{"letter":"F","english":"to read books"},{"letter":"G","english":"to be happy"},{"letter":"H","english":"expenses"},{"letter":"I","english":"free time"},{"letter":"J","english":"to exercise"},{"letter":"K","english":"hobby"},{"letter":"L","english":"to travel"},{"letter":"M","english":"budget"},{"letter":"N","english":"happy"},{"letter":"O","english":"have more free time"},{"letter":"P","english":"plan"}]};</script>
+  <script src="../lessonplan/lesson-theme.js"></script>
+  <script src="lesson-quiz.js"></script>
+</body>
+</html>
