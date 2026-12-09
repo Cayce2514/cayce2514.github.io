@@ -290,52 +290,55 @@ body.help-modal-open { overflow: hidden; }
   .flashcard-control { min-width: 4rem; }
 }
 
-/* iOS WebKit can occasionally paint the hidden 3D face through the visible face. */
-@supports (-webkit-touch-callout: none) {
-  @media (hover: none) and (pointer: coarse) {
-    .flashcard {
-      perspective: none;
-      -webkit-perspective: none;
-    }
-    .flashcard-inner {
-      transform: none;
-      -webkit-transform: none;
-      transform-style: flat;
-      -webkit-transform-style: flat;
-      transition: none;
-      -webkit-transition: none;
-    }
-    .flashcard-face,
-    .flashcard-back {
-      transform: none;
-      -webkit-transform: none;
-      backface-visibility: visible;
-      -webkit-backface-visibility: visible;
-      transition: opacity .24s ease, visibility 0s linear .24s;
-      -webkit-transition: opacity .24s ease, visibility 0s linear .24s;
-    }
-    .flashcard-front {
-      opacity: 1;
-      visibility: visible;
-    }
-    .flashcard-back {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .flashcard.is-flipped .flashcard-front {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .flashcard.is-flipped .flashcard-back {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: none;
-      transition-delay: 0s;
-      -webkit-transition-delay: 0s;
-    }
-  }
+/* iPhone/iPad Safari can paint a hidden 3D face through the visible face. */
+html.flashcard-fade-flip .flashcard {
+  perspective: none;
+  -webkit-perspective: none;
+}
+html.flashcard-fade-flip .flashcard-inner {
+  transform: none;
+  -webkit-transform: none;
+  transform-style: flat;
+  -webkit-transform-style: flat;
+  transition: none;
+  -webkit-transition: none;
+}
+html.flashcard-fade-flip .flashcard.is-flipped .flashcard-inner {
+  transform: none;
+  -webkit-transform: none;
+}
+html.flashcard-fade-flip .flashcard-face,
+html.flashcard-fade-flip .flashcard-back {
+  transform: none;
+  -webkit-transform: none;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  transition: opacity .24s ease, visibility 0s linear .24s;
+  -webkit-transition: opacity .24s ease, visibility 0s linear .24s;
+}
+html.flashcard-fade-flip .flashcard-front {
+  opacity: 1;
+  visibility: visible;
+}
+html.flashcard-fade-flip .flashcard-back {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.flashcard-fade-flip .flashcard.is-flipped .flashcard-front {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+html.flashcard-fade-flip .flashcard.is-flipped .flashcard-back {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transition-delay: 0s;
+  -webkit-transition-delay: 0s;
 }
 
 @media print {

@@ -1,4 +1,12 @@
 (() => {
+  const touchDevice = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const isAppleTouchDevice = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isWebKitTouchDevice = 'WebkitAppearance' in document.documentElement.style && touchDevice;
+  if (isAppleTouchDevice || isWebKitTouchDevice) {
+    document.documentElement.classList.add('flashcard-fade-flip');
+  }
+
   const cards = Array.isArray(window.FLASHCARDS) ? window.FLASHCARDS : [];
   const lessonTitle = window.LESSON_TITLE || 'Thai lesson';
   const card = document.querySelector('#flashcard');
