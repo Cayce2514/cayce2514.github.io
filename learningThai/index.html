@@ -560,7 +560,7 @@
         display: block;
       }
 
-      .theme-control {
+      .topline .theme-control {
         max-width: 340px;
         margin-top: 18px;
       }
@@ -650,6 +650,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="help.css">
 </head>
 <body data-theme="north">
   <a class="skip-link" href="#main">Skip to quiz library</a>
@@ -657,7 +658,19 @@
   <div class="page">
     <div class="page-topbar">
       <div class="site-mark">เรียนภาษาไทย · Learn Thai</div>
-      <time class="thai-date" id="thaiDate" tabindex="0"></time>
+      <div class="page-topbar-controls">
+        <time class="thai-date" id="thaiDate" tabindex="0"></time>
+        <div class="theme-control">
+          <label for="theme">Regional theme</label>
+          <select id="theme" name="theme">
+            <option value="north">North · เหนือ</option>
+            <option value="isan">Isan · อีสาน</option>
+            <option value="central">Central · กลาง</option>
+            <option value="south">South · ใต้</option>
+          </select>
+          <p class="theme-caption">Current palette: <span id="themeName">North</span></p>
+        </div>
+      </div>
     </div>
 
     <header class="masthead">
@@ -671,16 +684,6 @@
           </p>
         </div>
 
-        <div class="theme-control">
-          <label for="theme">Regional theme</label>
-          <select id="theme" name="theme">
-            <option value="north">North · เหนือ</option>
-            <option value="isan">Isan · อีสาน</option>
-            <option value="central">Central · กลาง</option>
-            <option value="south">South · ใต้</option>
-          </select>
-          <p class="theme-caption">Current palette: <span id="themeName">North</span></p>
-        </div>
       </div>
     </header>
 
@@ -795,5 +798,6 @@
       setThaiBuddhistDate();
     })();
   </script>
+  <script src="help.js"></script>
 </body>
 </html>
